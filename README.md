@@ -1,4 +1,4 @@
-# Alfajorcitos🧉
+# Alfajorcitos 🍪🐱🧉
 
 Tu álbum, colección y ranking de envoltorios de alfajores argentinos. Funciona en el navegador, sin servidor y sin conexión, y se puede instalar en el celular como una app.
 
@@ -13,21 +13,17 @@ Tu álbum, colección y ranking de envoltorios de alfajores argentinos. Funciona
 | `fonts/` | Las tipografías (Titan One y Nunito), para que se vean igual sin conexión. |
 | `img/mascota.png` | Tu mascota, el gatito con gorro de pato. |
 
-## Imágenes opcionales en `img/`
+## Imágenes en `img/`
 
-La app ya funciona con lo que trae. Si sumás estas ilustraciones (PNG con fondo transparente, estilo crayón), aparecen solas en su lugar. Si falta alguna, no se ve nada roto: simplemente no se muestra.
+Solo hace falta `img/mascota.png` (tu gatito con gorro de pato, ya incluido). Los demás gatitos, mates, termos y alfajores de la app están dibujados dentro del código, así que no hay que sumar nada más.
 
-| Archivo | Dónde aparece |
-|---|---|
-| `img/mascota.png` | Inicio y Ajustes (ya incluida). También la podés cambiar desde Ajustes → Mi gatito. |
-| `img/gato-durmiendo.png` | Inicio, cuando el álbum está vacío. |
-| `img/gato-album.png` | Colección vacía. |
-| `img/gato-buscando.png` | Colección, cuando una búsqueda no encuentra nada. |
-| `img/gato-trofeo.png` | Ranking vacío y al lado de "Los mejor puntuados". |
-| `img/gato-lentes.png` | Datos (estadísticas). |
-| `img/mate.png` | Decoración en Inicio y Datos. |
+## Tu gatito
 
-Tamaño recomendado: entre 300 y 600 px de ancho.
+En Ajustes → Mi gatito podés elegir entre el **dibujo personalizable** (color y diseño del pelo, gorro de pato, dinosaurio, gorra azul, boina, gorro de lana, corona, mate o sin gorro, y tipo de ojos) o **tu imagen** (la original o una que subas). También le ponés nombre, color del aro y un accesorio. Si lo tocás, te saluda.
+
+## Días sin alfajores
+
+En el Inicio hay un contador de días desde el último alfajor que probaste, según la fecha que cargás en cada uno. El botón "¡Hoy comí uno!" abre el formulario con la fecha de hoy.
 
 ## Logros del gatito
 
@@ -72,7 +68,7 @@ Después de abrirla una vez, funciona **sin conexión**.
 
 ## Para actualizar la app
 
-Si cambiás `index.html`, abrí `sw.js` y cambiá la línea `const CACHE = "alfajorcitos-v2";` por `v3`, `v4`, etc. Así el celular descarga la versión nueva. Tus datos no se borran al actualizar.
+Si cambiás `index.html`, abrí `sw.js` y cambiá la línea `const CACHE = "alfajorcitos-v3";` por `v4`, `v5`, etc. Así el celular descarga la versión nueva. Tus datos no se borran al actualizar.
 
 ## Abrir `alfajorcitos.html` sin instalar
 

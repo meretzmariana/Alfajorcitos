@@ -1,5 +1,5 @@
 /* Alfajorcitos · service worker: la app funciona sin conexión */
-const CACHE = "alfajorcitos-v2";
+const CACHE = "alfajorcitos-v3";
 const APP = [
   "./",
   "./index.html",

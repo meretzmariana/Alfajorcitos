@@ -518,6 +518,93 @@ textarea.field{border-radius:20px;min-height:86px;resize:vertical}
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ===== Tema v3: más deco, bloques de color y pestañas ===== */
+:root{--oxido:#9A4A22;--oxido-2:#B8602F;--tostado:#DDBE93;--tostado-soft:#EEDDC2;--stripe:#F1E4CE;--nav-h:86px}
+body{background:#D29A5E}
+.app{background-color:var(--bg);background-image:radial-gradient(rgba(34,30,27,.07) 1.3px,transparent 1.7px);background-size:22px 22px}
+.topbar{position:relative;background:none;padding-right:84px;min-height:64px}
+.corner-blob{position:absolute;right:-38px;top:-46px;width:132px;height:132px;border-radius:50%;background:var(--yerba);border:var(--bw) solid var(--ink);z-index:0}
+.corner-blob::after{content:"";position:absolute;left:16px;bottom:20px;width:22px;height:22px;border-radius:50%;background:var(--naranja);border:2px solid var(--ink)}
+.corner-blob::before{content:"";position:absolute;left:44px;bottom:8px;width:12px;height:12px;border-radius:50%;background:var(--caramelo);border:2px solid var(--ink)}
+.topbar .icon-btn{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:2;background:var(--paper);box-shadow:2px 2px 0 var(--ink)}
+.doodles{position:relative;z-index:1}
+.hero-title{position:relative;isolation:isolate;text-align:left;padding:2px 2px 0}
+.hero-title h1,.hero-title h2{display:inline-block;position:relative}
+.hero-title h1{font-size:clamp(36px,10.5vw,54px)}
+.hero-title h1::after,.hero-title h2::after{content:"";position:absolute;left:4px;right:-6px;bottom:3px;height:13px;background:var(--dulce-claro);z-index:-1;border-radius:6px;transform:rotate(-1deg)}
+.hero-title .sub{display:inline-block;margin:8px 0 0;background:var(--ink);color:var(--paper);border-radius:999px;padding:4px 12px;font-size:13.5px}
+.title-stickers{display:inline-flex;gap:4px;vertical-align:middle;margin-left:8px}
+.title-stickers svg{width:30px;height:30px;filter:url(#crayon);transform:rotate(-8deg)}
+.title-stickers svg:nth-child(2){transform:rotate(10deg) translateY(-4px)}
+.hero-title .side-deco{z-index:2}
+.card,.mini{background:repeating-linear-gradient(135deg,var(--paper) 0 12px,var(--stripe) 12px 24px)}
+.card.peach{background:repeating-linear-gradient(135deg,var(--crema-dulce) 0 12px,var(--tostado-soft) 12px 24px)}
+.card,.mini,.row,.acard,.circle,.seg,.search,.btn,.stat{box-shadow:3px 3px 0 var(--ink)}
+.stat{background:var(--tostado)}
+.stat.hi{background:var(--naranja);color:#fff}
+.stat.hi span{color:#FFF1DC}
+.section-head h3{display:inline-flex;align-items:center;gap:8px;background:var(--yerba);color:var(--paper);border:var(--bw) solid var(--ink);border-radius:14px 14px 5px 5px;padding:7px 14px 6px;font-size:16px;text-transform:uppercase;letter-spacing:1px;transform:rotate(-1.5deg);box-shadow:3px 3px 0 var(--ink)}
+.section:nth-of-type(3n+1) .section-head h3{background:var(--naranja)}
+.section:nth-of-type(3n+2) .section-head h3{background:var(--oxido)}
+.section-head h3 svg{width:22px;height:22px;filter:url(#crayon)}
+.section-head .link{border:2px solid var(--ink);border-radius:999px;background:var(--paper);padding:4px 12px;color:var(--ink);font-size:13.5px;box-shadow:2px 2px 0 var(--ink)}
+.hero{background:repeating-linear-gradient(135deg,var(--paper) 0 12px,var(--stripe) 12px 24px);box-shadow:4px 4px 0 var(--ink)}
+.hero-wrap{position:relative;margin-top:34px}
+.hero-wrap .hero{margin-top:0}
+.hero-stats div{background:var(--tostado)}
+.hero-stats div:first-child{background:var(--naranja);color:#fff}
+.hero-stats div:first-child span{color:#FFF1DC}
+.hero-stats div:nth-child(2){background:var(--yerba-clara)}
+.mascot-ring{cursor:pointer}
+.mascot-ring .gato-svg{width:116px;height:128px;margin-top:-24px}
+.gato-preview .mascot-ring .gato-svg{width:94px;height:104px;margin-top:-20px}
+.mascot-ring.boing,.deco-cat.boing{animation:boing .55s ease}
+@keyframes boing{25%{transform:scale(1.12,.88)}55%{transform:scale(.94,1.08)}80%{transform:scale(1.03,.98)}}
+.say{position:fixed;z-index:90;transform:translate(-50%,-100%);background:var(--paper);border:var(--bw) solid var(--ink);border-radius:18px;padding:9px 14px;font-weight:900;font-size:15px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink);animation:sayPop 2.6s ease forwards;pointer-events:none}
+.say::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;margin-left:-7px;background:var(--paper);border-right:var(--bw) solid var(--ink);border-bottom:var(--bw) solid var(--ink);transform:rotate(45deg)}
+.say b{color:var(--naranja)}
+@keyframes sayPop{0%{opacity:0;transform:translate(-50%,-70%) scale(.5)}12%{opacity:1;transform:translate(-50%,-100%) scale(1.06)}20%{transform:translate(-50%,-100%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-115%)}}
+.side-deco{position:absolute;z-index:4;pointer-events:none;width:78px}
+.side-deco svg{display:block;width:100%;height:auto;overflow:visible}
+.side-deco:not(.deco-cat)>svg{filter:url(#crayon)}
+.side-deco.deco-cat{pointer-events:auto;cursor:pointer}
+.side-deco.l{left:-26px}
+.side-deco.r{right:-24px}
+.peek-spot{position:absolute;top:-47px;right:22px;width:92px;z-index:3;cursor:pointer}
+.peek-spot svg{display:block;width:100%;height:auto}
+.fin{display:flex;flex-direction:column;align-items:center;gap:2px;margin:30px 0 4px;font-weight:900;color:var(--ink-2);font-size:14px;text-align:center}
+.fin .deco-cat{width:150px;cursor:pointer}
+.fin svg{display:block;width:100%;height:auto}
+.empty .deco-cat{margin:0 auto;cursor:pointer}
+.empty .deco-cat svg{display:block;width:100%;height:auto}
+.tag-new{position:absolute;left:8px;bottom:8px;background:var(--naranja);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:1px 7px;font-weight:900;font-size:11px;letter-spacing:.8px;transform:rotate(-4deg)}
+.stamp{position:absolute;top:8px;left:8px;width:44px;height:44px;border-radius:50%;background:var(--naranja);color:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--f-title);font-weight:400;font-size:19px;transform:rotate(-10deg);box-shadow:2px 2px 0 var(--ink)}
+.stamp.top{background:var(--yerba)}
+.stamp.low{background:var(--cuero)}
+.price-tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:var(--caramelo);border:2px solid var(--ink);border-radius:7px 999px 999px 7px;padding:0 10px 0 7px;font-weight:900;font-size:13px;margin-top:4px}
+.price-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.counter .cnt-row{display:flex;align-items:center;gap:14px}
+.cnt-num{flex:none;width:104px;height:104px;border-radius:50%;background:var(--naranja);color:#fff;border:var(--bw) solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-4deg)}
+.cnt-num b{font-family:var(--f-title);font-weight:400;font-size:40px;line-height:1}
+.cnt-num span{font-weight:900;font-size:13px}
+.cnt-tx{flex:1;min-width:0}
+.cnt-tx b{display:block;font-family:var(--f-title);font-weight:400;font-size:19px;line-height:1.15}
+.cnt-tx span{display:block;margin-top:4px;font-weight:700;color:var(--ink-2);font-size:13.5px}
+.counter .btn{margin-top:14px}
+.nav{background:var(--oxido);border-top:var(--bw) solid var(--ink);border-radius:26px 26px 0 0}
+.nav button{color:#FFF1DC;font-size:11.5px}
+.nav button:not(.add) svg{width:46px;height:46px;padding:10px;border-radius:50%;background:var(--bg);color:var(--oxido);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.nav button.on{color:#fff}
+.nav button.on:not(.add) svg{background:var(--naranja);color:#fff;transform:translateY(-3px)}
+.nav .add span.fab{background:var(--yerba)}
+.nav .add .lbl{color:#FFF1DC}
+.pill{box-shadow:2px 2px 0 var(--ink)}
+.seg button.on{background:var(--oxido)}
+.btn:active{box-shadow:1px 1px 0 var(--ink);transform:translate(2px,2px)}
+.cat-opts .pill{font-size:13.5px;padding:6px 12px}
+.swatch.fur{box-shadow:2px 2px 0 var(--ink)}
+.set-card .lab2{display:block;font-weight:900;margin:14px 2px 8px}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -567,6 +654,7 @@ textarea.field{border-radius:20px;min-height:86px;resize:vertical}
   <symbol id="d-alfajor" viewBox="0 0 32 32"><ellipse cx="16" cy="21.5" rx="12.5" ry="5.5" fill="#5A3528" stroke="#221E1B" stroke-width="1.8"/><path d="M4.2 17.5h23.6v3.4H4.2z" fill="#E8B06A" stroke="#221E1B" stroke-width="1.6"/><ellipse cx="16" cy="15" rx="12.5" ry="5.5" fill="#6B4030" stroke="#221E1B" stroke-width="1.8"/><path d="M9 14c2 1 4 1.2 6 .6M18 16.6c1.6.4 3 .2 4.4-.6" fill="none" stroke="#9C6B52" stroke-width="1.4" stroke-linecap="round"/></symbol>
   <symbol id="d-alfajor-blanco" viewBox="0 0 32 32"><ellipse cx="16" cy="21.5" rx="12.5" ry="5.5" fill="#FFF4E3" stroke="#221E1B" stroke-width="1.8"/><path d="M4.2 17.5h23.6v3.4H4.2z" fill="#E8B06A" stroke="#221E1B" stroke-width="1.6"/><ellipse cx="16" cy="15" rx="12.5" ry="5.5" fill="#FFFDF7" stroke="#221E1B" stroke-width="1.8"/><circle cx="11" cy="14" r=".9" fill="#B97B52"/><circle cx="19" cy="15.6" r=".9" fill="#8FA85C"/><circle cx="16" cy="13" r=".9" fill="#DD9A48"/></symbol>
   <symbol id="d-cat" viewBox="0 0 32 32"><path d="M6 13 5 4.5l7 4.2M26 13l1-8.5-7 4.2" fill="#6E6660" stroke="#221E1B" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="16" cy="17.5" rx="11" ry="9.5" fill="#6E6660" stroke="#221E1B" stroke-width="1.8"/><path d="M16 14.5c-3.5 0-5.5 3-5.5 6.5 2 2.4 9 2.4 11 0 0-3.5-2-6.5-5.5-6.5Z" fill="#FFFDF7"/><path d="M10.5 16.2c1-.8 2.2-.8 3 0M18.5 16.2c1-.8 2.2-.8 3 0" fill="none" stroke="#221E1B" stroke-width="1.4" stroke-linecap="round"/><path d="M15 19.2h2l-1 1.1z" fill="#221E1B"/></symbol>
+  <symbol id="d-termo" viewBox="0 0 32 32"><path d="M12.5 2.5h7v4h-7z" fill="#EE7426" stroke="#221E1B" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.5 6.5h11l1 3h-13z" fill="#4A4441" stroke="#221E1B" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 9.5h12v18.5a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z" fill="#2B2624" stroke="#221E1B" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 13h12M10 26h12" stroke="#C9CDD1" stroke-width="2"/><path d="M22 14c3.4 0 3.4 9 0 9" fill="none" stroke="#221E1B" stroke-width="1.8"/><circle cx="16" cy="19.5" r="2.6" fill="#EE7426" stroke="#FFF1DC" stroke-width=".9"/></symbol>
   <symbol id="d-fish" viewBox="0 0 32 32"><path d="M4 16c5-7 14-8 19 0-5 8-14 7-19 0Z" fill="#B5AFA8" stroke="#221E1B" stroke-width="1.7"/><path d="M23 16l6-5v10z" fill="#B5AFA8" stroke="#221E1B" stroke-width="1.7" stroke-linejoin="round"/><circle cx="10" cy="14.6" r="1.3" fill="#221E1B"/></symbol>
   <symbol id="d-heart" viewBox="0 0 32 32"><path d="M16 27S4.5 20 4.5 11.8A6 6 0 0 1 16 9a6 6 0 0 1 11.5 2.8C27.5 20 16 27 16 27Z" fill="#EE7426" stroke="#221E1B" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 11.5c.4-1.5 1.6-2.3 3-2.3" fill="none" stroke="#E9BC82" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="d-star" viewBox="0 0 32 32"><path d="m16 3.5 3.6 7.4 8 1.1-5.8 5.6 1.4 8L16 21.8l-7.2 3.8 1.4-8-5.8-5.6 8-1.1z" fill="#DD9A48" stroke="#221E1B" stroke-width="1.8" stroke-linejoin="round"/></symbol>
@@ -580,6 +668,7 @@ textarea.field{border-radius:20px;min-height:86px;resize:vertical}
 
 <div class="app" id="app">
   <header class="topbar">
+    <div class="corner-blob" aria-hidden="true"></div>
     <div class="doodles" id="doodles" aria-hidden="true"></div>
     <button class="icon-btn" data-act="settings" aria-label="Respaldo y ajustes"><svg><use href="#i-gear"/></svg></button>
   </header>
@@ -722,7 +811,7 @@ const S = {
   view: "inicio",
   f: {q:"", puntaje:"todos", marca:"", tipo:"", fav:false, orden:"recientes"},
   rankTab: "top",
-  gato: {nombre:"", color:"naranja", accesorio:"ninguno"},
+  gato: null,
   mascotaBlob: null,
   mascotaURL: null,
   logros: {}
@@ -909,6 +998,239 @@ function limpiarLogros(raw){
   return out;
 }
 
+/* ---------- Gatito dibujado por partes ---------- */
+const PELOS = [
+  {id:"gris", hex:"#7A726B", nombre:"Gris"},
+  {id:"negro", hex:"#2E2926", nombre:"Negro"},
+  {id:"naranja", hex:"#E07B32", nombre:"Naranja"},
+  {id:"caramelo", hex:"#C98544", nombre:"Caramelo"},
+  {id:"marron", hex:"#8B5A3C", nombre:"Marrón"},
+  {id:"crema", hex:"#EFD9B4", nombre:"Crema"},
+  {id:"blanco", hex:"#FAF6EE", nombre:"Blanco"}
+];
+const PATRONES = [
+  {id:"esmoquin", nombre:"Esmoquin"},
+  {id:"liso", nombre:"Liso"},
+  {id:"atigrado", nombre:"Atigrado"},
+  {id:"manchas", nombre:"Manchas"},
+  {id:"calcetines", nombre:"Con medias"}
+];
+const GORROS = [
+  {id:"pato", nombre:"Pato"},
+  {id:"dino", nombre:"Dinosaurio"},
+  {id:"gorra", nombre:"Gorra azul"},
+  {id:"boina", nombre:"Boina"},
+  {id:"lana", nombre:"Gorro de lana"},
+  {id:"corona", nombre:"Corona"},
+  {id:"mate", nombre:"Mate"},
+  {id:"ninguno", nombre:"Sin gorro"}
+];
+const OJOS = [
+  {id:"felices", nombre:"Felices"},
+  {id:"abiertos", nombre:"Abiertos"},
+  {id:"guino", nombre:"Guiño"}
+];
+const GATO_DEF = {nombre:"", color:"naranja", accesorio:"ninguno", modo:"dibujo", pelo:"gris", patron:"esmoquin", gorro:"pato", ojos:"felices"};
+S.gato = {...GATO_DEF};
+function limpiarGato(g){
+  const o = {...GATO_DEF};
+  if (!g || typeof g !== "object") return o;
+  if (typeof g.nombre === "string") o.nombre = g.nombre.slice(0, 30);
+  const pick = (k, list) => { if (list.some(x => x.id === g[k])) o[k] = g[k]; };
+  pick("color", COLORES_GATO); pick("accesorio", ACCESORIOS); pick("pelo", PELOS); pick("patron", PATRONES); pick("gorro", GORROS); pick("ojos", OJOS);
+  if (g.modo === "imagen" || g.modo === "dibujo") o.modo = g.modo;
+  return o;
+}
+const INK = "#221E1B";
+const ST = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+function pelo(id){ return (PELOS.find(x => x.id === id) || PELOS[0]).hex; }
+function shade(hex, f){
+  const n = parseInt(hex.slice(1), 16);
+  const t = f < 0 ? 0 : 255, q = Math.abs(f);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round((t - v) * q + v));
+  return "#" + ((1 << 24) + (c[0] << 16) + (c[1] << 8) + c[2]).toString(16).slice(1);
+}
+function oscuro(hex){ const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) < 95; }
+function gorroSVG(g){
+  switch (g){
+    case "pato": return `<path d="M96 36 C92 22 102 17 104 26 C108 17 117 24 108 36" fill="#FFFDF7" ${ST}/>
+      <path d="M46 100 C38 56 66 34 100 34 C134 34 162 56 154 100 C146 76 124 66 100 66 C76 66 54 76 46 100 Z" fill="#FFFDF7" ${ST}/>
+      <path d="M82 53 C88 43 112 43 118 53 C112 62 88 62 82 53 Z" fill="#EE7426" ${ST}/>
+      <circle cx="71" cy="49" r="4.2" fill="${INK}"/><circle cx="129" cy="49" r="4.2" fill="${INK}"/>
+      <path d="M50 98 C47 116 47 130 52 142 M150 98 C153 116 153 130 148 142" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>
+      <path d="M50 98 C47 116 47 130 52 142 M150 98 C153 116 153 130 148 142" fill="none" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="52" cy="150" r="10" fill="#FFFDF7" ${ST}/><circle cx="148" cy="150" r="10" fill="#FFFDF7" ${ST}/>`;
+    case "dino": {
+      const spikes = [[56,62,52,44,68,52],[70,46,74,27,88,38],[90,37,100,18,110,37],[112,38,126,27,130,46],[132,52,148,44,144,62]];
+      const teeth = [[76,69],[88,66.5],[100,66],[112,66.5],[124,69]];
+      return spikes.map(a => `<path d="M${a[0]} ${a[1]} L${a[2]} ${a[3]} L${a[4]} ${a[5]} Z" fill="#EE7426" ${ST}/>`).join("") +
+        `<path d="M46 100 C38 56 66 34 100 34 C134 34 162 56 154 100 C146 76 124 66 100 66 C76 66 54 76 46 100 Z" fill="#6E9E45" ${ST}/>
+        <circle cx="62" cy="78" r="4" fill="#5F7F3B"/><circle cx="140" cy="80" r="5" fill="#5F7F3B"/><circle cx="132" cy="64" r="3" fill="#5F7F3B"/>
+        <circle cx="78" cy="50" r="7" fill="#FFFDF7" ${ST}/><circle cx="122" cy="50" r="7" fill="#FFFDF7" ${ST}/>
+        <circle cx="79" cy="51" r="3" fill="${INK}"/><circle cx="121" cy="51" r="3" fill="${INK}"/>
+        <circle cx="95" cy="41" r="1.8" fill="${INK}"/><circle cx="105" cy="41" r="1.8" fill="${INK}"/>` +
+        teeth.map(t => `<path d="M${t[0]-4} ${t[1]-1} L${t[0]} ${t[1]+7} L${t[0]+4} ${t[1]-1} Z" fill="#FFFDF7" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`).join("");
+    }
+    case "gorra": return `<path d="M54 78 C50 36 150 36 146 78 Z" fill="#3F6FB5" ${ST}/>
+      <path d="M100 42 V77 M75 48 C69 58 67 68 69 78 M125 48 C131 58 133 68 131 78" fill="none" stroke="#2F5794" stroke-width="2.4"/>
+      <circle cx="100" cy="41" r="5" fill="#2F5794" ${ST}/>
+      <path d="M48 76 C88 66 128 66 152 76 C166 80 176 84 178 92 C150 92 104 84 48 86 Z" fill="#2F5794" ${ST}/>`;
+    case "boina": return `<path d="M110 40 C112 30 120 28 122 33" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M42 72 C36 48 90 30 140 40 C164 46 166 64 152 72 C120 82 70 84 42 72 Z" fill="#9A4A22" ${ST}/>
+      <path d="M58 70 C80 76 120 76 146 68" fill="none" stroke="#B8602F" stroke-width="3" stroke-linecap="round"/>`;
+    case "lana": return `<path d="M54 76 C50 24 150 24 146 76 Z" fill="#EE7426" ${ST}/>
+      <path d="M58 54 C80 47 120 47 142 54" fill="none" stroke="#FFF1DC" stroke-width="5" stroke-linecap="round"/>
+      <path d="M50 68 C80 61 120 61 150 68 L150 84 C120 78 80 78 50 84 Z" fill="#FFF1DC" ${ST}/>
+      <path d="M64 67 v13 M76 65 v13 M88 64 v13 M100 64 v13 M112 64 v13 M124 65 v13 M136 67 v13" stroke="#DD9A48" stroke-width="2"/>
+      <circle cx="100" cy="26" r="12" fill="#FFF1DC" ${ST}/>`;
+    case "corona": return `<path d="M64 64 L61 34 L80 49 L100 25 L120 49 L139 34 L136 64 Z" fill="#DD9A48" ${ST}/>
+      <circle cx="100" cy="50" r="5" fill="#EE7426" ${ST}/><circle cx="78" cy="56" r="3.6" fill="#5F7F3B" stroke="${INK}" stroke-width="2"/><circle cx="122" cy="56" r="3.6" fill="#5F7F3B" stroke="${INK}" stroke-width="2"/>`;
+    case "mate": return `<use href="#d-mate" x="62" y="-14" width="76" height="76" transform="rotate(-12 100 24)"/>`;
+    default: return "";
+  }
+}
+function gatoSVG(cfg = S.gato, cls = "gato-svg"){
+  const fur = pelo(cfg.pelo), pat = cfg.patron;
+  const dk = cfg.pelo === "blanco" ? "#B9B0A6" : shade(fur, -0.32);
+  const white = "#FFFDF7", patch = cfg.pelo === "blanco" ? "#8A827A" : white;
+  const blancos = pat === "esmoquin" || pat === "calcetines";
+  const feat = oscuro(fur) ? "#FFF3DC" : INK;
+  const morro = (pat === "esmoquin" || pat === "calcetines") ? INK : feat;
+  let s = `<svg class="${cls}" viewBox="0 0 200 220" aria-hidden="true"><g filter="url(#crayon)">`;
+  s += `<ellipse cx="100" cy="209" rx="62" ry="7" fill="rgba(34,30,27,.13)"/>`;
+  s += `<path d="M136 196 C176 200 188 168 174 148 C166 137 152 142 158 154 C166 170 158 186 134 184 Z" fill="${fur}" ${ST}/>`;
+  if (pat === "atigrado") s += `<path d="M172 156 l-9 3 M176 168 l-10 0 M170 181 l-9 -4" stroke="${dk}" stroke-width="4" stroke-linecap="round"/>`;
+  s += `<path d="M58 202 C50 166 62 130 100 126 C138 130 150 166 142 202 Z" fill="${fur}" ${ST}/>`;
+  if (blancos) s += `<path d="M80 201 C76 172 86 142 100 140 C114 142 124 172 120 201 Z" fill="${white}"/>`;
+  if (pat === "manchas") s += `<path d="M66 172 C64 158 78 152 86 162 C92 172 80 184 70 182 Z" fill="${patch}"/><path d="M118 152 C126 142 140 152 136 164 C132 174 120 170 118 162 Z" fill="${patch}"/>`;
+  if (pat === "atigrado") s += `<path d="M64 160 q10 4 14 -2 M62 178 q10 4 16 -2 M136 160 q-10 4 -14 -2 M138 178 q-10 4 -16 -2" fill="none" stroke="${dk}" stroke-width="4" stroke-linecap="round"/>`;
+  const paw = blancos ? white : fur;
+  s += `<ellipse cx="82" cy="202" rx="15" ry="9" fill="${paw}" ${ST}/><ellipse cx="118" cy="202" rx="15" ry="9" fill="${paw}" ${ST}/>`;
+  s += `<path d="M78 199 v5 M86 199 v5 M114 199 v5 M122 199 v5" stroke="${INK}" stroke-width="1.6"/>`;
+  s += `<path d="M52 82 L46 30 L90 56 Z" fill="${fur}" ${ST}/><path d="M148 82 L154 30 L110 56 Z" fill="${fur}" ${ST}/>`;
+  s += `<path d="M56 70 L53 42 L78 57 Z" fill="#E9BC82"/><path d="M144 70 L147 42 L122 57 Z" fill="#E9BC82"/>`;
+  s += `<ellipse cx="100" cy="94" rx="57" ry="47" fill="${fur}" ${ST}/>`;
+  if (pat === "esmoquin") s += `<path d="M70 122 C68 104 84 92 100 90 C116 92 132 104 130 122 C120 138 80 138 70 122 Z" fill="${white}"/><path d="M93 60 C96 72 98 82 100 92 C102 82 104 72 107 60 C103 63 97 63 93 60 Z" fill="${white}"/>`;
+  if (pat === "calcetines") s += `<ellipse cx="100" cy="115" rx="21" ry="14" fill="${white}"/>`;
+  if (pat === "manchas") s += `<path d="M108 72 C120 62 142 72 140 90 C138 104 118 104 112 94 C106 86 102 78 108 72 Z" fill="${patch}"/>`;
+  if (pat === "atigrado") s += `<path d="M88 54 l4 14 M100 51 v16 M112 54 l-4 14 M44 92 h14 M45 103 h12 M156 92 h-14 M155 103 h-12" stroke="${dk}" stroke-width="4" stroke-linecap="round"/>`;
+  s += gorroSVG(cfg.gorro);
+  s += `<ellipse cx="68" cy="111" rx="8" ry="4.5" fill="#EE7426" opacity=".38"/><ellipse cx="132" cy="111" rx="8" ry="4.5" fill="#EE7426" opacity=".38"/>`;
+  const ojo = pat === "esmoquin" ? INK : feat;
+  const abierto = (x) => `<ellipse cx="${x}" cy="95" rx="6.5" ry="8" fill="${ojo}"/><circle cx="${x + 2.5}" cy="91.5" r="2.2" fill="${ojo === INK ? "#fff" : INK}"/>`;
+  const feliz = (x) => `<path d="M${x - 10} 97 Q${x} 87 ${x + 10} 97" fill="none" stroke="${ojo}" stroke-width="4" stroke-linecap="round"/>`;
+  if (cfg.ojos === "abiertos") s += abierto(80) + abierto(120);
+  else if (cfg.ojos === "guino") s += abierto(80) + feliz(120);
+  else s += feliz(80) + feliz(120);
+  s += `<path d="M94 106 L106 106 L100 113 Z" fill="${morro}"/><path d="M100 113 Q96 120 90 117 M100 113 Q104 120 110 117" fill="none" stroke="${morro}" stroke-width="2.6" stroke-linecap="round"/>`;
+  s += `<path d="M58 106 L28 100 M58 113 L29 116 M142 106 L172 100 M142 113 L171 116" stroke="${feat}" stroke-width="2.2" stroke-linecap="round"/>`;
+  return s + `</g></svg>`;
+}
+function catPeek(p = "naranja"){
+  const fur = pelo(p), dark = oscuro(fur), feat = dark ? "#FFF3DC" : INK;
+  return `<svg viewBox="0 0 120 78" aria-hidden="true"><g filter="url(#crayon)">
+    <path d="M22 44 L18 6 L50 26 Z" fill="${fur}" ${ST}/><path d="M98 44 L102 6 L70 26 Z" fill="${fur}" ${ST}/>
+    <path d="M25 36 L23 16 L42 27 Z" fill="#E9BC82"/><path d="M95 36 L97 16 L78 27 Z" fill="#E9BC82"/>
+    <ellipse cx="60" cy="50" rx="43" ry="34" fill="${fur}" ${ST}/>
+    <ellipse cx="60" cy="62" rx="17" ry="11" fill="#FFFDF7"/>
+    <ellipse cx="45" cy="47" rx="5" ry="6.5" fill="${feat}"/><ellipse cx="75" cy="47" rx="5" ry="6.5" fill="${feat}"/>
+    <circle cx="47" cy="44.5" r="1.8" fill="${dark ? INK : "#fff"}"/><circle cx="77" cy="44.5" r="1.8" fill="${dark ? INK : "#fff"}"/>
+    <path d="M56 57 L64 57 L60 62 Z" fill="${INK}"/><path d="M60 62 Q57 67 53 65 M60 62 Q63 67 67 65" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M22 56 L4 52 M22 62 L5 64 M98 56 L116 52 M98 62 L115 64" stroke="${feat}" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="32" cy="76" rx="14" ry="9" fill="${fur}" ${ST}/><ellipse cx="88" cy="76" rx="14" ry="9" fill="${fur}" ${ST}/>
+    <path d="M28 72 v5 M36 72 v5 M84 72 v5 M92 72 v5" stroke="${INK}" stroke-width="1.6"/>
+  </g></svg>`;
+}
+function catSleep(p = "crema"){
+  const fur = pelo(p), dk = shade(fur, -0.25), feat = oscuro(fur) ? "#FFF3DC" : INK;
+  return `<svg viewBox="0 0 150 92" aria-hidden="true"><g filter="url(#crayon)">
+    <ellipse cx="78" cy="85" rx="62" ry="6" fill="rgba(34,30,27,.13)"/>
+    <path d="M126 70 C146 72 150 54 138 50" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>
+    <path d="M126 70 C146 72 150 54 138 50" fill="none" stroke="${fur}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M22 74 C14 44 58 30 98 33 C136 36 146 64 132 76 C110 86 42 86 22 74 Z" fill="${fur}" ${ST}/>
+    <path d="M74 44 q8 6 16 2 M96 42 q6 8 14 6" fill="none" stroke="${dk}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M22 50 L18 26 L38 38 Z" fill="${fur}" ${ST}/><path d="M50 38 L64 24 L64 46 Z" fill="${fur}" ${ST}/>
+    <circle cx="42" cy="60" r="25" fill="${fur}" ${ST}/>
+    <path d="M30 61 q5 4 10 0 M46 61 q5 4 10 0" fill="none" stroke="${feat}" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M40 68 h4 l-2 2.5 z" fill="${feat}"/>
+    <ellipse cx="30" cy="68" rx="5" ry="3" fill="#EE7426" opacity=".38"/><ellipse cx="56" cy="68" rx="5" ry="3" fill="#EE7426" opacity=".38"/>
+    <text x="74" y="22" font-family="Titan One, Arial Rounded MT Bold, sans-serif" font-size="16" fill="${INK}">z</text>
+    <text x="88" y="12" font-family="Titan One, Arial Rounded MT Bold, sans-serif" font-size="12" fill="${INK}">z</text>
+  </g></svg>`;
+}
+function catMate(p = "negro"){
+  const fur = pelo(p), dark = oscuro(fur), feat = dark ? "#FFF3DC" : INK;
+  return `<svg viewBox="0 0 110 134" aria-hidden="true"><g filter="url(#crayon)">
+    <path d="M80 4 L66 60" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M80 4 L66 60" stroke="#C9CDD1" stroke-width="4" stroke-linecap="round"/>
+    <path d="M26 46 L22 16 L46 30 Z" fill="${fur}" ${ST}/><path d="M80 46 L84 16 L60 30 Z" fill="${fur}" ${ST}/>
+    <ellipse cx="53" cy="56" rx="33" ry="27" fill="${fur}" ${ST}/>
+    <ellipse cx="42" cy="54" rx="4.5" ry="6" fill="${feat}"/><ellipse cx="64" cy="54" rx="4.5" ry="6" fill="${feat}"/>
+    <path d="M50 62 h6 l-3 4 z" fill="${feat}"/>
+    <path d="M24 62 L8 58 M24 67 L9 70 M82 62 L98 58 M82 67 L97 70" stroke="${feat}" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M18 88 h70 C94 112 82 130 53 132 C24 130 12 112 18 88 Z" fill="#8B5232" ${ST}/>
+    <path d="M30 104 q8 4 14 0 M58 112 q8 4 14 0" fill="none" stroke="#6B4030" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M13 76 h80 v12 h-80 Z" fill="#D7DADD" ${ST}/>
+    <ellipse cx="35" cy="78" rx="10" ry="7" fill="${fur}" ${ST}/><ellipse cx="71" cy="78" rx="10" ry="7" fill="${fur}" ${ST}/>
+  </g></svg>`;
+}
+function decoCat(kind, p, extra = {}){
+  if (kind === "peek") return catPeek(p);
+  if (kind === "sleep") return catSleep(p);
+  if (kind === "mate") return catMate(p);
+  return gatoSVG({...GATO_DEF, ...extra, pelo:p}, "deco-gato");
+}
+function sticker(sym, pos, style){ return `<div class="side-deco ${pos}" style="${style}" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#${sym}"/></svg></div>`; }
+function gatoDeco(kind, p, pos, style, extra){ return `<div class="side-deco deco-cat ${pos}" data-act="cat-say" style="${style}" role="button" aria-label="Gatito">${decoCat(kind, p, extra)}</div>`; }
+function peek(p = "naranja", style = ""){ return `<div class="peek-spot deco-cat" data-act="cat-say" style="${style}" role="button" aria-label="Gatito asomado">${catPeek(p)}</div>`; }
+function fin(texto, p = "crema"){ return `<div class="fin"><div class="deco-cat" data-act="cat-say" role="button" aria-label="Gatito durmiendo">${catSleep(p)}</div>${texto}</div>`; }
+function decir(el){
+  $$(".say").forEach(x => x.remove());
+  const r = el.getBoundingClientRect();
+  const b = document.createElement("div");
+  b.className = "say"; b.setAttribute("role", "status");
+  b.innerHTML = `<b>Heyyy bro.</b> Jesús te ama`;
+  const w = window.innerWidth || 400;
+  b.style.left = Math.min(Math.max(r.left + r.width / 2, 120), w - 120) + "px";
+  b.style.top = Math.max(r.top - 8, 64) + "px";
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), 2700);
+  el.classList.remove("boing"); void el.offsetWidth; el.classList.add("boing");
+}
+
+/* ---------- Días sin alfajores ---------- */
+function diaN(f){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f || ""); return m ? Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5) : null; }
+function contador(){
+  const fechas = [...new Set(S.items.map(i => i.fecha).filter(f => diaN(f) != null))].sort();
+  if (!fechas.length) return null;
+  const last = fechas[fechas.length - 1];
+  const dias = Math.max(0, diaN(hoyISO()) - diaN(last));
+  let rec = dias;
+  for (let i = 1; i < fechas.length; i++) rec = Math.max(rec, diaN(fechas[i]) - diaN(fechas[i - 1]));
+  const ult = S.items.filter(i => i.fecha === last).sort((a, b) => b.creado.localeCompare(a.creado))[0];
+  return {dias, rec, last, ult};
+}
+function fraseContador(d){
+  if (d === 0) return "¡Hoy hubo alfajor!";
+  if (d === 1) return "1 día sin alfajores. Desde ayer.";
+  if (d < 7) return `${d} días sin alfajores. El gatito ya huele a dulce de leche.`;
+  if (d < 30) return `${d} días sin alfajores. El álbum te espera cuando quieras.`;
+  return `${d} días sin alfajores. El gatito te guarda el lugar.`;
+}
+function seccionContador(){
+  const c = contador();
+  const cuerpo = c
+    ? `<div class="cnt-row"><div class="cnt-num" role="img" aria-label="${c.dias} ${plural(c.dias, "día", "días")} sin alfajores"><b>${c.dias}</b><span>${plural(c.dias, "día", "días")}</span></div>
+        <div class="cnt-tx"><b>${esc(fraseContador(c.dias))}</b><span>Último: ${esc(c.ult ? c.ult.nombre : "")}, el ${fechaFmt(c.last)}${c.rec > 0 ? ` · Tu pausa más larga: ${c.rec} ${plural(c.rec, "día", "días")}` : ""}</span></div></div>`
+    : `<div class="cnt-row"><div class="cnt-num" style="background:var(--tostado);color:var(--ink)"><b>?</b><span>días</span></div>
+        <div class="cnt-tx"><b>Todavía no sé cuándo comiste el último</b><span>Cargá la fecha en que probaste cada alfajor y acá cuento los días.</span></div></div>`;
+  return `<div class="section with-deco" id="contador">
+    <div class="section-head"><h3>${doodle("d-alfajor")}Días sin alfajores</h3></div>
+    <div class="card counter with-deco">${peek("negro")}${cuerpo}
+      <button class="btn primary small" data-act="comi-hoy" style="width:100%">${icon("i-plus")}¡Hoy comí uno!</button>
+    </div>
+  </div>`;
+}
+
 /* ---------- Mascota / gatito ---------- */
 function colorGato(){ return (COLORES_GATO.find(c => c.id === S.gato.color) || COLORES_GATO[0]).hex; }
 function nombreGato(){ return (S.gato.nombre || "").trim() || "tu gatito"; }
@@ -918,9 +1240,10 @@ function accSvg(){
   return a && a.sym ? `<svg class="acc" viewBox="0 0 32 32" aria-hidden="true"><use href="#${a.sym}"/></svg>` : "";
 }
 function mascotRing(extraCls=""){
-  return `<div class="mascot-ring ${extraCls}">
-    <img class="mascot" data-mascota src="${esc(mascotSrc())}" alt="${esc(S.gato.nombre ? "Mascota: " + S.gato.nombre : "Mi mascota")}" hidden>
-    <svg class="placeholder-cat" viewBox="0 0 32 32" aria-hidden="true"><use href="#d-cat"/></svg>
+  const img = S.gato.modo === "imagen";
+  return `<div class="mascot-ring ${extraCls}" data-act="cat-say" role="button" tabindex="0" aria-label="Tocá a ${esc(nombreGato())}">
+    ${img ? `<img class="mascot" data-mascota src="${esc(mascotSrc())}" alt="${esc(S.gato.nombre ? "Mascota: " + S.gato.nombre : "Mi mascota")}" hidden>
+    <svg class="placeholder-cat" viewBox="0 0 32 32" aria-hidden="true"><use href="#d-cat"/></svg>` : gatoSVG(S.gato)}
     ${accSvg()}
   </div>`;
 }
@@ -961,18 +1284,17 @@ function scoreBadge(p){
   const cls = p >= 8 ? "top" : p <= 4 ? "low" : "";
   return `<span class="score ${cls}">${icon("i-star")}${p}/10</span>`;
 }
-function titulo(texto, sub, h="h2"){
+function titulo(texto, sub, h="h2", extra="", stickers=["d-mate","d-termo","d-alfajor"]){
   return `<div class="hero-title">
-    <svg class="rays l" viewBox="0 0 44 44" aria-hidden="true"><use href="#d-rays"/></svg>
-    <${h}>${esc(texto)}</${h}>
-    ${sub ? `<p class="sub">${sub}</p>` : ""}
-    <svg class="rays r" viewBox="0 0 44 44" aria-hidden="true"><use href="#d-rays"/></svg>
+    <${h}>${esc(texto)}</${h}><span class="title-stickers" aria-hidden="true">${stickers.map(x => `<svg viewBox="0 0 32 32"><use href="#${x}"/></svg>`).join("")}</span>
+    ${sub ? `<div><p class="sub">${sub}</p></div>` : ""}
+    ${extra}
   </div>`;
 }
 function acard(item, i=0){
   return `<button class="acard pressable" data-act="open-ficha" data-id="${esc(item.id)}" style="animation-delay:${Math.min(i,12)*35}ms" aria-label="${esc(item.nombre)}">
-    <div class="ph">${fotoOrNo(item)}${item.favorito ? `<span class="fav" title="Favorito">${icon("i-heart-fill")}</span>` : ""}</div>
-    <div class="info"><b>${esc(item.nombre)}</b><span>${esc(item.marca || "Sin marca")}</span>${scoreBadge(item.puntaje)}</div>
+    <div class="ph">${fotoOrNo(item)}${typeof item.puntaje === "number" ? `<span class="stamp ${item.puntaje >= 8 ? "top" : item.puntaje <= 4 ? "low" : ""}" aria-label="Puntaje ${item.puntaje}">${item.puntaje}</span>` : ""}${item.favorito ? `<span class="fav" title="Favorito">${icon("i-heart-fill")}</span>` : ""}${(Date.now() - new Date(item.creado)) < 3 * 864e5 ? `<span class="tag-new">NUEVO</span>` : ""}</div>
+    <div class="info"><b>${esc(item.nombre)}</b><span>${esc(item.marca || "Sin marca")}</span>${typeof item.puntaje === "number" ? "" : scoreBadge(null)}${item.precio != null ? `<span class="price-tag">${precioFmt(item.precio)}</span>` : ""}</div>
   </button>`;
 }
 function row(item, sub, right){
@@ -984,7 +1306,7 @@ function row(item, sub, right){
 }
 function emptyState(titulo, texto, opts={}){
   return `<div class="card empty with-deco">
-    ${opts.img ? decoImg(opts.img, "", "deco-inline") : ""}
+    ${opts.cat ? `<div class="deco-cat" data-act="cat-say" role="button" aria-label="Gatito" style="width:${opts.cat === "sleep" ? 160 : 120}px">${decoCat(opts.cat, opts.pelo || "crema", opts.extra)}</div>` : ""}
     ${opts.mascot ? `<div style="display:flex;justify-content:center">${mascotRing()}</div>` : ""}
     <div class="doodle-set">${doodle("d-alfajor")}${doodle("d-mate")}${doodle("d-paw")}</div>
     <h3>${titulo}</h3>
@@ -1018,13 +1340,13 @@ function renderInicio(){
   const pr = promedio();
   if (!n){
     el.innerHTML = `${titulo("Alfajorcitos", "Mi álbum de envoltorios", "h1")}
-      <div class="hero">
+      <div class="hero-wrap">${peek("naranja")}<div class="hero">
         <svg class="drips" viewBox="0 0 400 54" preserveAspectRatio="none" aria-hidden="true"><use href="#drips"/></svg>
         <div class="hero-body">${mascotRing()}<div class="bubble"><span class="who">${esc(nombreGato())}</span><br>${frase()}</div></div>
-      </div>
-      <div class="section">${emptyState("Tu álbum está esperando", "Sacale una foto al envoltorio, ponele un puntaje y empezá tu colección.", {img:"gato-durmiendo.png"})}</div>
+      </div></div>
+      <div class="section with-deco">${sticker("d-termo", "l", "top:-24px;width:56px;transform:rotate(-14deg)")}${emptyState("Tu álbum está esperando", "Sacale una foto al envoltorio, ponele un puntaje y empezá tu colección.", {cat:"mate", pelo:"gris"})}</div>
       ${seccionLogros()}
-      <div class="section with-deco" style="text-align:center">${decoImg("mate.png","","deco-inline")}</div>`;
+      ${fin("Tu gatito te espera con el mate listo")}`;
     wireMascots(el); return;
   }
   const best = mejores(), mt = marcasTop();
@@ -1054,7 +1376,7 @@ function renderInicio(){
   }
 
   el.innerHTML = `${titulo("Alfajorcitos", `${n} ${plural(n, "alfajor", "alfajores")} · ${pr != null ? "promedio " + num1(pr) : "sin puntajes todavía"}`, "h1")}
-    <div class="hero">
+    <div class="hero-wrap">${peek("naranja")}<div class="hero">
       <svg class="drips" viewBox="0 0 400 54" preserveAspectRatio="none" aria-hidden="true"><use href="#drips"/></svg>
       <div class="hero-body">${mascotRing()}<div class="bubble"><span class="who">${esc(nombreGato())}</span><br>${frase()}</div></div>
       <div class="hero-stats">
@@ -1062,9 +1384,11 @@ function renderInicio(){
         <div><b>${pr != null ? num1(pr) : "—"}</b><span>promedio</span></div>
         <div><b>${favs}</b><span>${plural(favs, "favorito", "favoritos")}</span></div>
       </div>
-    </div>
+    </div></div>
 
-    <div class="section grid2">
+    ${seccionContador()}
+
+    <div class="section grid2 with-deco">${sticker("d-termo", "l", "top:-30px;width:54px;transform:rotate(-12deg)")}
       <button class="mini pressable" ${best ? `data-act="open-ficha" data-id="${esc(best.items[0].id)}"` : `data-act="shortcut-sinp"`}>
         <span class="k">${icon("i-trophy")}Mejor puntuado</span>
         ${best ? `<span class="v">${esc(best.items[0].nombre)}</span><span class="d">${best.puntaje}/10${best.items.length > 1 ? ` · empatado con ${best.items.length - 1} más` : ""}</span>` : `<span class="v na">Todavía ninguno tiene puntaje</span>`}
@@ -1077,12 +1401,14 @@ function renderInicio(){
       <div class="mini"><span class="k">${icon("i-bag")}Volvería a comprar</span><span class="v">${rec}</span><span class="d">de ${n} ${plural(n, "probado", "probados")}</span></div>
     </div>
 
-    <div class="section">
+    <div class="section with-deco">
       <div class="section-head"><h3>Rango de puntajes</h3></div>
-      <div class="card with-deco">${decoImg("mate.png", "", "deco-float", "right:-6px;top:-58px;width:70px")}${rango}</div>
+      ${gatoDeco("sit", "naranja", "r", "top:-62px;width:82px", {gorro:"dino", patron:"atigrado", ojos:"abiertos"})}
+      <div class="card">${rango}</div>
     </div>
 
-    <div class="section">
+    <div class="section with-deco">
+      ${sticker("d-mate", "r", "top:-14px;width:50px;transform:rotate(12deg)")}
       <div class="section-head"><h3>Tipos que probé</h3></div>
       ${tiposArr.length ? `<div class="circles">${tiposArr.map(([t, c]) => `<button class="circle pressable" data-act="filter-tipo" data-tipo="${esc(t)}"><b>${c}</b>${esc(t)}</button>`).join("")}</div>`
         : `<p class="muted-note">Elegí el tipo al cargar cada alfajor y acá van a aparecer.</p>`}
@@ -1096,7 +1422,7 @@ function renderInicio(){
     </div>
 
     <div class="section with-deco">
-      ${decoImg("gato-trofeo.png", "", "deco-float", "right:4px;top:-34px;width:74px")}
+      ${sticker("d-alfajor", "l", "top:60px;width:50px;transform:rotate(-16deg)")}
       <div class="section-head"><h3>Los mejor puntuados</h3><button class="link" data-act="nav" data-view="ranking">Ver ranking</button></div>
       ${top.length ? top.map(r => row(r.item, `${esc(r.item.marca || "Sin marca")} · puesto ${r.pos}${r.empate > 1 ? " (empate)" : ""}`, `<span class="score-big">${r.item.puntaje}<small>/10</small></span>`)).join("")
         : `<p class="muted-note">Puntuá tus alfajores para armar el podio.</p>`}
@@ -1107,7 +1433,8 @@ function renderInicio(){
     <div class="section">
       <div class="section-head"><h3>Últimos agregados</h3><button class="link" data-act="nav" data-view="coleccion">Ver todos</button></div>
       <div class="hscroll">${ult.map((it, i) => acard(it, i)).join("")}</div>
-    </div>`;
+    </div>
+    ${fin("Fin del álbum… por ahora")}`;
   wireMascots(el);
 }
 
@@ -1140,7 +1467,8 @@ function renderColeccion(keepFocus){
   const n = S.items.length;
   if (!n){
     el.innerHTML = `${titulo("Mi colección", "Tu álbum de envoltorios")}
-      <div class="section">${emptyState("Todavía no hay envoltorios", "Cada alfajor que cargues aparece acá como una figurita, con su foto y su puntaje.", {img:"gato-album.png"})}</div>`;
+      <div class="section">${emptyState("Todavía no hay envoltorios", "Cada alfajor que cargues aparece acá como una figurita, con su foto y su puntaje.", {cat:"sit", pelo:"caramelo", extra:{gorro:"lana", patron:"liso"}})}</div>
+      ${fin("Acá van a dormir tus envoltorios", "gris")}`;
     wireMascots(el); return;
   }
   const f = S.f;
@@ -1148,8 +1476,8 @@ function renderColeccion(keepFocus){
   if (f.marca && !marcasLista().some(([k]) => k === f.marca)) f.marca = "";
   const list = aplicarFiltros();
   const sel = (v, cur) => v === cur ? "selected" : "";
-  const head = `${titulo("Mi colección", `${n} ${plural(n, "alfajor", "alfajores")} en el álbum`)}
-    <div class="section" style="margin-top:14px">
+  const head = `${titulo("Mi colección", `${n} ${plural(n, "alfajor", "alfajores")} en el álbum`, "h2", gatoDeco("sit", "negro", "r", "top:-14px;right:-8px;width:82px", {gorro:"gorra", patron:"esmoquin", ojos:"abiertos"}))}
+    <div class="section with-deco" style="margin-top:14px">
       <label class="search">${icon("i-search")}<span class="sr-only">Buscar por nombre o marca</span>
         <input id="q" type="search" placeholder="Buscar por nombre o marca" value="${esc(f.q)}" autocomplete="off" enterkeyhint="search">
         ${f.q ? `<button data-act="clear-q" aria-label="Borrar búsqueda">${icon("i-x")}</button>` : ""}
@@ -1182,8 +1510,8 @@ function renderColeccion(keepFocus){
     <div class="results-info"><span>${list.length === n && !filtrosActivos() ? `Mostrando los ${n}` : `${list.length} de ${n}`}</span>
       <button class="pill" data-act="clear-filters" ${filtrosActivos() ? "" : "disabled style=\"opacity:.55\""}>Ver todos</button></div>`;
   const body = list.length
-    ? `<div class="gallery">${list.map((it, i) => acard(it, i)).join("")}</div>`
-    : emptyState("No encontré ninguno", "Probá con otra palabra o sacá algún filtro. Los gatitos ya buscaron debajo del sillón.", {img:"gato-buscando.png", act:"clear-filters", icon:"i-album", btnText:"Ver todos"});
+    ? `<div class="gallery">${list.map((it, i) => acard(it, i)).join("")}</div>${fin(`${list.length} ${plural(list.length, "envoltorio", "envoltorios")} y un gatito con sueño`, "naranja")}`
+    : emptyState("No encontré ninguno", "Probá con otra palabra o sacá algún filtro. Los gatitos ya buscaron debajo del sillón.", {cat:"peek", pelo:"gris", act:"clear-filters", icon:"i-album", btnText:"Ver todos"});
   el.innerHTML = head + body;
   wireMascots(el);
   const q = $("#q", el);
@@ -1206,12 +1534,12 @@ function renderRanking(){
   const n = S.items.length;
   if (!n){
     el.innerHTML = `${titulo("Ranking", "Del más rico al menos rico")}
-      <div class="section">${emptyState("El podio está vacío", "Puntuá tus alfajores del 1 al 10 y acá se arma el ranking, con empates y todo.", {img:"gato-trofeo.png"})}</div>`;
+      <div class="section">${emptyState("El podio está vacío", "Puntuá tus alfajores del 1 al 10 y acá se arma el ranking, con empates y todo.", {cat:"sit", pelo:"caramelo", extra:{gorro:"corona", patron:"liso", ojos:"abiertos"}})}</div>`;
     wireMascots(el); return;
   }
   const rk = ranking();
   const sinP = porCreado(S.items.filter(i => typeof i.puntaje !== "number"));
-  let html = titulo("Ranking", `${rk.length} ${plural(rk.length, "puntuado", "puntuados")} · ${sinP.length} sin puntaje`);
+  let html = titulo("Ranking", `${rk.length} ${plural(rk.length, "puntuado", "puntuados")} · ${sinP.length} sin puntaje`, "h2", gatoDeco("sit", "caramelo", "r", "top:-14px;right:-8px;width:82px", {gorro:"corona", patron:"liso", ojos:"abiertos"}), ["d-star","d-alfajor","d-termo"]);
   if (!rk.length){
     html += `<div class="section">${emptyState("Nadie tiene puntaje todavía", "Abrí un alfajor y ponele una nota del 1 al 10 para que entre al ranking.", {act:"shortcut-sinp", icon:"i-star", btnText:"Ver los sin puntuar"})}</div>`;
   } else {
@@ -1246,6 +1574,7 @@ function renderRanking(){
   html += `<div class="section"><div class="section-head"><h3>Sin puntaje</h3></div>
     ${sinP.length ? sinP.map(i => row(i, esc(i.marca || "Sin marca"), `<span class="score none">Puntuar</span>`)).join("")
       : `<p class="muted-note">Todos tus alfajores tienen puntaje. ¡Impecable!</p>`}</div>`;
+  html += fin("Mañana puede cambiar todo", "gris");
   el.innerHTML = html;
   wireMascots(el);
 }
@@ -1310,7 +1639,7 @@ function renderDatos(){
   const n = S.items.length;
   if (!n){
     el.innerHTML = `${titulo("Datos", "Tus números alfajoreros")}
-      <div class="section">${emptyState("Sin datos por ahora", "Cuando cargues tus primeros alfajores, acá vas a ver promedios, marcas favoritas y cómo crece tu colección.", {img:"gato-lentes.png"})}</div>`;
+      <div class="section">${emptyState("Sin datos por ahora", "Cuando cargues tus primeros alfajores, acá vas a ver promedios, marcas favoritas y cómo crece tu colección.", {cat:"mate", pelo:"naranja"})}</div>`;
     wireMascots(el); return;
   }
   const p = puntuados(), pr = promedio(), best = mejores(), mt = marcasTop();
@@ -1321,7 +1650,7 @@ function renderDatos(){
   const b = buckets();
   const dist = [1,2,3,4,5,6,7,8,9,10].map(v => ({label:String(v), value:p.filter(i => i.puntaje === v).length}));
   const pctTxt = (a, tot) => tot ? ` (${Math.round(a / tot * 100)}%)` : "";
-  el.innerHTML = `${titulo("Datos", "Tus números alfajoreros")}
+  el.innerHTML = `${titulo("Datos", "Tus números alfajoreros", "h2", gatoDeco("mate", "negro", "r", "top:-18px;right:-6px;width:70px"), ["d-termo","d-mate","d-paw"])}
     <div class="section stat-row" style="margin-top:14px">
       <div class="stat hi"><b>${n}</b><span>${plural(n, "alfajor", "alfajores")}</span></div>
       <div class="stat ${pr == null ? "na" : ""}"><b>${pr != null ? num1(pr) : "Sin datos"}</b><span>promedio</span></div>
@@ -1345,7 +1674,7 @@ function renderDatos(){
         : `<div class="card"><p class="muted-note" style="margin:0">Cuando puntúes alguno, el campeón aparece acá.</p></div>`}
     </div>
     <div class="section with-deco">
-      ${decoImg("gato-lentes.png", "", "deco-float", "right:2px;top:-40px;width:76px")}
+      ${sticker("d-termo", "r", "top:-22px;width:52px;transform:rotate(10deg)")}
       <div class="section-head"><h3>Evolución de la colección</h3></div>
       <div class="card chart">${b.length ? barChart(b.map(x => ({label:x.label, value:x.total})), {highlight:"last", aria:"Total acumulado de alfajores en el tiempo"}) : ""}
         <p class="muted-note">Total acumulado según la fecha en que los sumaste al álbum.${b.length === 1 ? " Con el tiempo se va a ir llenando de barritas." : ""}</p></div>
@@ -1354,7 +1683,7 @@ function renderDatos(){
       <div class="section-head"><h3>Cómo puntúo</h3></div>
       <div class="card chart">${p.length ? barChart(dist, {aria:"Cantidad de alfajores por puntaje"}) + `<p class="muted-note">Cuántos alfajores tienen cada puntaje.</p>` : `<p class="muted-note" style="margin:0">Todavía no hay puntajes para graficar.</p>`}</div>
     </div>
-    <div class="section" style="text-align:center">${decoImg("mate.png", "", "deco-inline")}</div>`;
+    ${fin("Los números también toman mate", "marron")}`;
   wireMascots(el);
 }
 
@@ -1647,24 +1976,33 @@ async function eliminar(id){
 
 /* ---------- Ajustes, gatito y respaldo ---------- */
 function openAjustes(){
+  const optPills = (k, list) => `<div class="pills cat-opts">${list.map(x => `<button class="pill ${S.gato[k] === x.id ? "on" : ""}" data-act="gato-set" data-k="${k}" data-v="${x.id}" aria-pressed="${S.gato[k] === x.id}">${esc(x.nombre)}</button>`).join("")}</div>`;
+  const furSw = PELOS.map(x => `<button class="swatch fur ${S.gato.pelo === x.id ? "on" : ""}" style="background:${x.hex}" data-act="gato-set" data-k="pelo" data-v="${x.id}" aria-label="Pelo ${esc(x.nombre)}" aria-pressed="${S.gato.pelo === x.id}"></button>`).join("");
   const c = COLORES_GATO.map(col => `<button class="swatch ${S.gato.color === col.id ? "on" : ""}" style="background:${col.hex}" data-act="gato-color" data-c="${col.id}" aria-label="${esc(col.nombre)}" aria-pressed="${S.gato.color === col.id}"></button>`).join("");
   const a = ACCESORIOS.map(x => `<button class="pill ${S.gato.accesorio === x.id ? "on" : ""}" data-act="gato-acc" data-a="${x.id}" aria-pressed="${S.gato.accesorio === x.id}">${x.sym ? `<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#${x.sym}"/></svg>` : ""}${esc(x.nombre)}</button>`).join("");
   openSheet(`${sheetHead("Respaldo y ajustes")}
     <div class="card set-card">
       <h3>Mi gatito</h3>
-      <div class="gato-preview" id="gato-preview">${mascotRing()}<div><b style="font-family:var(--f-title);font-weight:400;font-size:22px">${esc(nombreGato())}</b><p style="margin:2px 0 0">Aparece en el inicio y te habla desde el globito.</p></div></div>
+      <div class="gato-preview" id="gato-preview">${mascotRing()}<div><b style="font-family:var(--f-title);font-weight:400;font-size:22px">${esc(nombreGato())}</b><p style="margin:2px 0 0">Aparece en el inicio. Tocalo y te saluda.</p></div></div>
       <label class="lab" for="gato-nombre" style="display:block;font-weight:900;margin:6px 2px 7px">Nombre</label>
       <input class="field" id="gato-nombre" maxlength="30" placeholder="Ej.: Pato" value="${esc(S.gato.nombre)}">
-      <label style="display:block;font-weight:900;margin:14px 2px 8px">Color del marco</label>
+      <span class="lab2">Cómo se ve</span>
+      ${optPills("modo", [{id:"dibujo", nombre:"Dibujo personalizable"}, {id:"imagen", nombre:"Mi imagen"}])}
+      ${S.gato.modo === "dibujo" ? `
+        <span class="lab2">Color del pelo</span><div class="swatches">${furSw}</div>
+        <span class="lab2">Diseño del pelo</span>${optPills("patron", PATRONES)}
+        <span class="lab2">Gorro</span>${optPills("gorro", GORROS)}
+        <span class="lab2">Ojos</span>${optPills("ojos", OJOS)}` : `
+        <span class="lab2">Imagen</span>
+        <div class="pills">
+          <span class="pill file-btn">${icon("i-camera")}${S.mascotaBlob ? "Cambiar imagen" : "Subir imagen"}<input type="file" id="mascota-file" accept="image/*" aria-label="Subir imagen de la mascota"></span>
+          ${S.mascotaBlob ? `<button class="pill" data-act="mascota-restaurar">${icon("i-x")}Volver a la original</button>` : ""}
+        </div>
+        <p style="margin:10px 0 0;font-size:13px">${S.mascotaBlob ? "Estás usando una imagen subida desde Ajustes." : "Se usa tu gatito con gorro de pato (img/mascota.png)."}</p>`}
+      <span class="lab2">Color del aro</span>
       <div class="swatches">${c}</div>
-      <label style="display:block;font-weight:900;margin:14px 2px 8px">Accesorio</label>
+      <span class="lab2">Accesorio</span>
       <div class="pills acc-opts">${a}</div>
-      <label style="display:block;font-weight:900;margin:14px 2px 8px">Imagen</label>
-      <div class="pills">
-        <span class="pill file-btn">${icon("i-camera")}${S.mascotaBlob ? "Cambiar imagen" : "Subir imagen"}<input type="file" id="mascota-file" accept="image/*" aria-label="Subir imagen de la mascota"></span>
-        ${S.mascotaBlob ? `<button class="pill" data-act="mascota-restaurar">${icon("i-x")}Volver a la original</button>` : ""}
-      </div>
-      <p style="margin:10px 0 0;font-size:13px">${S.mascotaBlob ? "Estás usando una imagen subida desde Ajustes." : "Se usa img/mascota.png de la carpeta de la app."}</p>
     </div>
 
     <div class="card set-card">
@@ -1689,7 +2027,7 @@ function openAjustes(){
     renderInicio();
   });
   $("#gato-nombre").addEventListener("change", () => evaluarLogros());
-  $("#mascota-file").addEventListener("change", onMascotaFile);
+  if ($("#mascota-file")) $("#mascota-file").addEventListener("change", onMascotaFile);
   $("#import-file").addEventListener("change", onImport);
 }
 function refrescarAjustesGato(){
@@ -1704,6 +2042,7 @@ async function onMascotaFile(e){
     const blob = await comprimir(file, 600, "image/png");
     await DB.setSet("mascota", blob);
     setMascota(blob);
+    S.gato.modo = "imagen"; await DB.setSet("gato", {...S.gato});
     renderInicio(); refrescarAjustesGato();
     toast("¡Mascota actualizada!");
   } catch(err){ toast("No pude usar esa imagen. Probá con un PNG o JPG."); }
@@ -1856,12 +2195,7 @@ async function onImport(e){
     }
     // Gatito y mascota del respaldo
     if (data.gato && typeof data.gato === "object" && (modo === "reemplazar" || (!S.gato.nombre && S.gato.color === "naranja" && S.gato.accesorio === "ninguno"))){
-      const g = data.gato;
-      S.gato = {
-        nombre: typeof g.nombre === "string" ? g.nombre.slice(0, 30) : "",
-        color: COLORES_GATO.some(c => c.id === g.color) ? g.color : "naranja",
-        accesorio: ACCESORIOS.some(a => a.id === g.accesorio) ? g.accesorio : "ninguno"
-      };
+      S.gato = limpiarGato(data.gato);
       await DB.setSet("gato", {...S.gato}); aplicarColorGato();
     }
     const lg = limpiarLogros(data.logros);
@@ -1907,11 +2241,15 @@ document.addEventListener("click", async (e) => {
     case "gato-color": S.gato.color = el.dataset.c; await DB.setSet("gato", {...S.gato}); aplicarColorGato(); refrescarAjustesGato(); renderInicio(); break;
     case "gato-acc": S.gato.accesorio = el.dataset.a; await DB.setSet("gato", {...S.gato}); refrescarAjustesGato(); renderInicio(); break;
     case "mascota-restaurar": restaurarMascota(); break;
+    case "gato-set": S.gato[el.dataset.k] = el.dataset.v; S.gato = limpiarGato(S.gato); await DB.setSet("gato", {...S.gato}); aplicarColorGato(); refrescarAjustesGato(); renderInicio(); break;
+    case "cat-say": decir(el); break;
+    case "comi-hoy": openForm(null); if ($("#fecha")) $("#fecha").value = hoyISO(); break;
     case "export-json": exportarJSON(); break;
     case "export-csv": exportarCSV(); break;
   }
 });
 document.addEventListener("keydown", (e) => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".mascot-ring")){ e.preventDefault(); decir(e.target); return; }
   if (e.key !== "Escape") return;
   if (dialogOpen){ cerrarDialogo(false); return; }
   if (!$("#sheet").hidden) closeSheet();
@@ -1925,7 +2263,7 @@ async function iniciar(){
     const [items, gato, masc, lg] = await Promise.all([DB.all(), DB.getSet("gato"), DB.getSet("mascota"), DB.getSet("logros")]);
     S.logros = limpiarLogros(lg);
     S.items = (items || []).filter(i => i && i.id && i.nombre);
-    if (gato && typeof gato === "object") S.gato = {...S.gato, ...gato};
+    if (gato && typeof gato === "object") S.gato = limpiarGato({...S.gato, ...gato});
     if (masc instanceof Blob) setMascota(masc);
   } catch(err){
     toast("No pude abrir la base de datos del navegador. Revisá que no estés en modo incógnito.");
