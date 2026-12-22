@@ -1,4 +1,4 @@
-# Alfajorcitos 🍪🐱🧉
+# Alfajorcitos🧉
 
 Tu álbum, colección y ranking de envoltorios de alfajores argentinos. Funciona en el navegador, sin servidor y sin conexión, y se puede instalar en el celular como una app.
 
