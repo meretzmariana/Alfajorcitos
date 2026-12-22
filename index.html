@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<meta name="theme-color" content="#F6EEE0">
+<meta name="description" content="Alfajorcitos: mi álbum, colección y ranking de envoltorios de alfajores.">
+<title>Alfajorcitos</title>
+<link rel="stylesheet" href="./fonts/fonts.css">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alfajorcitos">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{
+  --bg:#F6EEE0;
+  --paper:#FFFCF6;
+  --ink:#221E1B;
+  --ink-2:#6B5D53;
+  --muted:#9C8B7E;
+  --naranja:#EE7426;
+  --naranja-2:#F49A55;
+  --dulce-claro:#E9BC82;
+  --crema-dulce:#F3E3CB;
+  --caramelo:#DD9A48;
+  --cuero:#B97B52;
+  --yerba-clara:#8FA85C;
+  --yerba:#5F7F3B;
+  --choco:#3B2620;
+  --dulce:#C98544;
+  --gato:#EE7426;
+  --bw:2.5px;
+  --r:18px;
+  --r-hand:18px 22px 17px 21px / 21px 17px 22px 18px;
+  --f-title:"Titan One","Arial Rounded MT Bold","Arial Black","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito","Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
+  --nav-h:74px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#E7DCCB;
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:16px;
+  line-height:1.4;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+body.lock{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Marco de la app ---------- */
+.app{
+  position:relative;
+  max-width:560px;
+  margin:0 auto;
+  min-height:100vh;
+  background:var(--bg);
+  padding-bottom:calc(var(--nav-h) + var(--safe-b) + 24px);
+  overflow-x:hidden;
+  box-shadow:0 0 0 1px rgba(34,30,27,.06),0 20px 60px rgba(34,30,27,.12);
+}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.17;mix-blend-mode:multiply;width:100%;height:100%}
+
+/* ---------- Encabezado ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 8px;
+  background:linear-gradient(var(--bg) 78%,rgba(246,238,224,0));
+}
+.doodles{flex:1;display:flex;gap:9px;align-items:center;overflow:hidden;height:26px}
+.doodles svg{flex:none;width:22px;height:22px;filter:url(#crayon)}
+.icon-btn{
+  flex:none;width:44px;height:44px;border-radius:50%;
+  border:var(--bw) solid var(--ink);background:var(--paper);
+  display:grid;place-items:center;transition:transform .15s ease;
+}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn svg{width:22px;height:22px}
+
+/* ---------- Títulos con rayitos ---------- */
+.hero-title{position:relative;text-align:center;padding:6px 16px 2px}
+.hero-title h1,.hero-title h2{
+  font-family:var(--f-title);font-weight:400;margin:0;line-height:1.05;letter-spacing:.5px;
+  color:var(--ink);
+}
+.hero-title h1{font-size:clamp(38px,11vw,54px)}
+.hero-title h2{font-size:clamp(32px,9vw,42px)}
+.hero-title .sub{margin:6px 0 0;font-weight:800;color:var(--ink-2);font-size:15px}
+.rays{position:absolute;top:2px;width:44px;height:44px;filter:url(#crayon)}
+.rays.l{left:2px}
+.rays.r{right:2px;transform:scaleX(-1)}
+@media (max-width:380px){.rays{width:34px;height:34px}}
+
+/* ---------- Vistas ---------- */
+.view{padding:0 16px;animation:aparecer .35s ease both}
+@keyframes aparecer{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.section{margin-top:22px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px}
+.section-head h3{margin:0;font-family:var(--f-title);font-weight:400;font-size:21px;letter-spacing:.3px}
+.section-head .link{background:none;border:0;font-weight:900;color:var(--naranja);padding:6px 2px}
+
+/* ---------- Tarjetas base ---------- */
+.card{
+  background:var(--paper);
+  border:var(--bw) solid var(--ink);
+  border-radius:var(--r-hand);
+  padding:14px;
+  position:relative;
+}
+.card.peach{background:var(--crema-dulce)}
+.card.choco{background:var(--choco);color:#FFF8EE;border-color:var(--choco)}
+.pressable{transition:transform .15s ease,box-shadow .15s ease}
+.pressable:active{transform:scale(.98)}
+
+/* Cajitas de números (estilo Moggy) */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{
+  background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r-hand);
+  padding:10px 8px;text-align:center;min-height:86px;display:flex;flex-direction:column;justify-content:center;
+}
+.stat b{display:block;font-family:var(--f-title);font-weight:400;font-size:30px;line-height:1.05}
+.stat span{display:block;font-size:13px;font-weight:800;color:var(--ink-2);margin-top:2px}
+.stat.hi{background:var(--dulce-claro)}
+.stat.na b{font-size:22px;color:var(--muted)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{
+  background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r-hand);
+  padding:12px;min-height:104px;display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;
+}
+.mini .k{font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.mini .k svg{width:18px;height:18px;flex:none}
+.mini .v{font-family:var(--f-title);font-weight:400;font-size:20px;line-height:1.15;word-break:break-word}
+.mini .d{font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.mini .v.na{font-family:var(--f-body);font-weight:800;font-size:14px;color:var(--muted)}
+
+/* Filas tipo lista (Moggy) */
+.row{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r-hand);
+  padding:10px 12px;margin-bottom:10px;
+}
+.row .av{flex:none;width:52px;height:52px;border-radius:14px;overflow:hidden;border:2px solid var(--ink);background:var(--crema-dulce)}
+.row .av img{width:100%;height:100%;object-fit:cover}
+.row .tx{flex:1;min-width:0}
+.row .tx b{display:block;font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .tx span{display:block;font-size:13.5px;color:var(--ink-2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .chev{flex:none;width:20px;height:20px}
+
+/* Puntaje */
+.score{
+  display:inline-flex;align-items:center;gap:4px;
+  border:2px solid var(--ink);border-radius:999px;padding:2px 9px 2px 6px;
+  font-weight:900;font-size:14px;background:var(--caramelo);white-space:nowrap;
+}
+.score svg{width:15px;height:15px}
+.score.top{background:var(--naranja);color:#fff}
+.score.low{background:var(--cuero)}
+.score.none{background:var(--paper);color:var(--muted);padding:2px 9px}
+.score-big{font-family:var(--f-title);font-weight:400;font-size:28px;line-height:1}
+.score-big small{font-size:15px;color:var(--ink-2)}
+
+/* Pastillas y chips */
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{
+  border:2px solid var(--ink);background:var(--paper);border-radius:999px;
+  padding:7px 14px;font-weight:800;font-size:14.5px;display:inline-flex;align-items:center;gap:6px;
+  transition:background .15s ease,transform .15s ease;
+}
+.pill:active{transform:scale(.95)}
+.pill svg{width:16px;height:16px}
+.pill.on{background:var(--naranja);color:#fff;border-color:var(--ink)}
+.pill.dark.on{background:var(--ink);color:var(--paper)}
+.pill-select{position:relative;display:inline-flex}
+.pill-select select{
+  appearance:none;-webkit-appearance:none;border:2px solid var(--ink);background:var(--paper);border-radius:999px;
+  padding:7px 32px 7px 14px;font-weight:800;font-size:14.5px;max-width:170px;text-overflow:ellipsis;
+}
+.pill-select select.on{background:var(--naranja);color:#fff}
+.pill-select::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+
+/* Círculos de tipos (estilo Blobs) */
+.circles{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.circles::-webkit-scrollbar{display:none}
+.circle{
+  flex:none;width:86px;height:86px;border-radius:50%;
+  border:var(--bw) solid var(--ink);background:var(--paper);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;
+  font-weight:900;font-size:12.5px;line-height:1.1;
+}
+.circle b{font-family:var(--f-title);font-weight:400;font-size:22px;line-height:1}
+.circle:nth-child(4n+1){background:var(--dulce-claro)}
+.circle:nth-child(4n+2){background:var(--yerba-clara)}
+.circle:nth-child(4n+3){background:var(--caramelo)}
+.circle:nth-child(4n+4){background:var(--choco);color:#FFF8EE;border-color:var(--ink)}
+
+/* Botones grandes */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  border:var(--bw) solid var(--ink);border-radius:999px;padding:14px 18px;
+  font-weight:900;font-size:17px;background:var(--paper);transition:transform .15s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px}
+.btn.primary{background:var(--naranja);color:#fff}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.danger{background:var(--paper);color:#C2381B;border-color:#C2381B}
+.btn.small{padding:10px 14px;font-size:15px;width:auto}
+.btn-row{display:flex;gap:10px}
+.btn-row .btn{flex:1}
+
+/* ---------- Héroe con gotas de chocolate (estilo Blobs) ---------- */
+.hero{
+  position:relative;margin-top:14px;
+  background:var(--paper);border:var(--bw) solid var(--ink);border-radius:26px;
+  padding:0 16px 18px;color:var(--ink);overflow:hidden;
+}
+.hero .drips{display:block;width:calc(100% + 32px);margin:0 -16px;height:58px;color:var(--choco)}
+.hero-body{display:flex;align-items:flex-end;gap:14px;margin-top:-30px;position:relative}
+.mascot-ring{
+  position:relative;flex:none;width:118px;height:118px;border-radius:50%;
+  background:var(--bg);border:var(--bw) solid var(--ink);
+  box-shadow:0 0 0 5px var(--gato);
+  display:grid;place-items:center;
+}
+.mascot-ring .mascot{width:104px;height:104px;object-fit:contain;animation:respirar 3.6s ease-in-out infinite;transform-origin:50% 90%}
+.mascot-ring .placeholder-cat{width:62px;height:62px;filter:url(#crayon);opacity:.85}
+.mascot-ring .acc{position:absolute;right:-8px;bottom:-4px;width:44px;height:44px;filter:url(#crayon)}
+@keyframes respirar{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.bubble{
+  position:relative;flex:1;background:var(--crema-dulce);color:var(--ink);
+  border:var(--bw) solid var(--ink);border-radius:18px;padding:10px 12px;font-weight:800;font-size:14.5px;
+}
+.bubble::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-8px;width:16px;height:16px;background:var(--crema-dulce);border-left:var(--bw) solid var(--ink);border-bottom:var(--bw) solid var(--ink);transform:rotate(45deg)}
+.bubble .who{display:inline-block;font-family:var(--f-title);font-weight:400;color:var(--naranja);font-size:15px;margin-bottom:2px}
+.hero-stats{display:flex;gap:10px;margin-top:14px}
+.hero-stats div{flex:1;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:8px 10px;text-align:center}
+.hero-stats div:first-child{background:var(--dulce-claro)}
+.hero-stats b{display:block;font-family:var(--f-title);font-weight:400;font-size:26px;line-height:1.1}
+.hero-stats span{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+
+/* Decoraciones (imágenes opcionales) */
+img[data-opt]{display:none}
+img[data-opt].ok{display:block}
+.deco-float{position:absolute;pointer-events:none;width:84px;height:auto;z-index:1}
+.deco-inline{width:120px;height:auto;margin:0 auto}
+.with-deco{position:relative}
+
+/* Rango */
+.range{position:relative;height:56px;margin:8px 6px 2px}
+.range .track{position:absolute;left:0;right:0;top:22px;height:14px;border:2px solid var(--ink);border-radius:999px;background:var(--paper)}
+.range .fill{position:absolute;top:22px;height:14px;border:2px solid var(--ink);border-radius:999px;background:var(--dulce-claro)}
+.range .pin{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.range .pin i{display:block;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--naranja);border:2px solid var(--ink)}
+.ticks{display:flex;justify-content:space-between;font-size:11.5px;font-weight:900;color:var(--ink-2);margin:0 2px}
+.range-legend{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-weight:800;font-size:14px}
+.range-legend span{display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+
+/* Carrusel horizontal */
+.hscroll{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll .acard{flex:none;width:150px;scroll-snap-align:start}
+
+/* ---------- Colección ---------- */
+.search{
+  display:flex;align-items:center;gap:8px;background:var(--paper);
+  border:var(--bw) solid var(--ink);border-radius:999px;padding:0 14px;
+}
+.search svg{width:20px;height:20px;flex:none}
+.search input{flex:1;border:0;background:transparent;padding:12px 0;outline:none;font-weight:700;min-width:0}
+.search button{border:0;background:none;padding:6px;display:grid;place-items:center}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters > *{flex:none}
+.results-info{display:flex;align-items:center;justify-content:space-between;margin:12px 2px 10px;font-weight:800;color:var(--ink-2);font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:520px){.gallery{grid-template-columns:repeat(3,1fr)}}
+.acard{
+  background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r-hand);
+  overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;width:100%;
+  animation:pop .35s ease both;
+}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.acard .ph{position:relative;aspect-ratio:1/1;border-bottom:var(--bw) solid var(--ink);background:var(--crema-dulce);overflow:hidden}
+.acard .ph img{width:100%;height:100%;object-fit:cover}
+.acard .fav{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center}
+.acard .fav svg{width:18px;height:18px;color:var(--naranja)}
+.acard .info{padding:10px 10px 12px;display:flex;flex-direction:column;gap:3px}
+.acard .info b{font-weight:900;font-size:15.5px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.acard .info span{font-size:13px;color:var(--ink-2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acard .info .score{align-self:flex-start;margin-top:4px}
+.noimg{width:100%;height:100%;display:grid;place-items:center;background:
+  radial-gradient(circle at 20% 25%,rgba(233,188,130,.9) 0 9%,transparent 10%),
+  radial-gradient(circle at 80% 70%,rgba(143,168,92,.5) 0 7%,transparent 8%),
+  radial-gradient(circle at 75% 20%,rgba(238,116,38,.35) 0 5%,transparent 6%),
+  var(--crema-dulce)}
+.noimg svg{width:58%;height:58%;filter:url(#crayon)}
+
+/* ---------- Ranking ---------- */
+.seg{display:flex;border:var(--bw) solid var(--ink);border-radius:999px;padding:4px;background:var(--paper);gap:4px}
+.seg button{flex:1;border:0;border-radius:999px;padding:9px 10px;font-weight:900;background:transparent}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.rank-row{position:relative}
+.rank-row .pos{
+  flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);
+  display:grid;place-items:center;font-family:var(--f-title);font-weight:400;font-size:18px;background:var(--paper);
+}
+.rank-row.p1 .pos{background:var(--caramelo)}
+.rank-row.p2 .pos{background:var(--dulce-claro)}
+.rank-row.p3 .pos{background:var(--cuero)}
+.rank-row.tie{background:var(--crema-dulce)}
+.row .tx .tie-tag{display:inline-flex;white-space:nowrap;align-items:center;gap:4px;margin-top:3px;border:2px solid var(--ink);border-radius:999px;padding:0 8px;font-size:12px;font-weight:900;background:var(--naranja);color:#fff}
+.tie-group{border-left:4px dashed var(--naranja);padding-left:8px;margin-left:2px}
+.rank-row .score-big{flex:none;text-align:right}
+.podium{display:flex;align-items:flex-end;gap:8px;margin:6px 0 16px}
+.podium .pcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
+.podium .pav{width:64px;height:64px;border-radius:50%;overflow:hidden;border:var(--bw) solid var(--ink);background:var(--crema-dulce)}
+.podium .pav img{width:100%;height:100%;object-fit:cover}
+.podium .pname{font-weight:900;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.podium .block{width:100%;border:var(--bw) solid var(--ink);border-radius:14px 14px 6px 6px;display:grid;place-items:center;font-family:var(--f-title);font-weight:400;font-size:24px}
+.podium .c1 .block{height:96px;background:var(--caramelo)}
+.podium .c2 .block{height:72px;background:var(--dulce-claro)}
+.podium .c3 .block{height:56px;background:var(--cuero)}
+
+/* ---------- Gráficos ---------- */
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .bar{stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.chart text{font-family:var(--f-body);font-weight:900;fill:var(--ink)}
+.chart .lab{font-size:11px;fill:var(--ink-2)}
+.chart .num{font-size:12.5px}
+
+/* ---------- Estados vacíos ---------- */
+.empty{text-align:center;padding:22px 16px 20px}
+.empty h3{font-family:var(--f-title);font-weight:400;font-size:22px;margin:10px 0 6px}
+.empty p{margin:0 auto 16px;max-width:320px;color:var(--ink-2);font-weight:700}
+.empty .doodle-set{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.empty .doodle-set svg{width:40px;height:40px;filter:url(#crayon)}
+.empty .btn{max-width:320px;margin:0 auto}
+.muted-note{font-size:14px;color:var(--ink-2);font-weight:700;margin:4px 2px 0}
+
+/* ---------- Barra inferior ---------- */
+.nav{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:30;
+  width:100%;max-width:560px;height:calc(var(--nav-h) + var(--safe-b));
+  padding:6px 8px var(--safe-b);
+  background:var(--paper);border-top:var(--bw) solid var(--ink);
+  display:grid;grid-template-columns:repeat(5,1fr);align-items:center;
+}
+.nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:800;font-size:12px;color:var(--ink);padding:6px 0}
+.nav button svg{width:25px;height:25px}
+.nav button.on{color:var(--naranja)}
+.nav button.on svg{transform:translateY(-1px)}
+.nav .add{position:relative;top:-18px}
+.nav .add span.fab{
+  width:62px;height:62px;border-radius:50%;background:var(--naranja);color:#fff;
+  border:var(--bw) solid var(--ink);display:grid;place-items:center;box-shadow:0 4px 0 var(--ink);
+  transition:transform .15s ease;
+}
+.nav .add:active span.fab{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.nav .add span.fab svg{width:30px;height:30px}
+.nav .add .lbl{margin-top:4px}
+
+/* ---------- Hoja inferior (ficha, formulario, ajustes) ---------- */
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(34,30,27,.45);opacity:0;transition:opacity .25s ease}
+.overlay.show{opacity:1}
+.sheet{
+  position:fixed;left:50%;bottom:0;z-index:41;width:100%;max-width:560px;
+  max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;
+  background:var(--bg);border:var(--bw) solid var(--ink);border-bottom:0;border-radius:28px 28px 0 0;
+  transform:translate(-50%,105%);transition:transform .3s cubic-bezier(.2,.9,.3,1);
+  padding:0 16px calc(24px + var(--safe-b));
+}
+.sheet.show{transform:translate(-50%,0)}
+.sheet-head{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:10px;padding:14px 0 10px}
+.sheet-head::before{content:"";position:absolute;left:50%;top:6px;width:44px;height:5px;border-radius:99px;background:var(--ink);opacity:.25;transform:translateX(-50%)}
+.sheet-head h2{flex:1;margin:6px 0 0;font-family:var(--f-title);font-weight:400;font-size:25px;line-height:1.1}
+
+/* Ficha */
+.ficha-photo{border:var(--bw) solid var(--ink);border-radius:22px;overflow:hidden;background:var(--crema-dulce);aspect-ratio:4/3}
+.ficha-photo img{width:100%;height:100%;object-fit:contain;background:var(--paper)}
+.ficha-title{display:flex;align-items:flex-start;gap:12px;margin:14px 2px 10px}
+.ficha-title h3{margin:0;font-family:var(--f-title);font-weight:400;font-size:27px;line-height:1.1;word-break:break-word}
+.ficha-title p{margin:4px 0 0;font-weight:800;color:var(--ink-2)}
+.ficha-title .score-big{margin-left:auto;text-align:right}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.fact{background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:9px 12px}
+.fact span{display:block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-2)}
+.fact b{display:block;font-weight:900;font-size:16px;margin-top:2px;word-break:break-word}
+.fact b.na{color:var(--muted);font-weight:800}
+.textblock{margin-top:12px;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:10px 12px}
+.textblock span{display:block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-2);margin-bottom:4px}
+.textblock p{margin:0;white-space:pre-wrap;word-break:break-word;font-weight:600}
+
+/* Formulario */
+.form label.lab{display:block;font-weight:900;margin:16px 2px 7px;font-size:15px}
+.form label.lab small{font-weight:700;color:var(--muted)}
+.field{
+  width:100%;background:var(--paper);border:var(--bw) solid var(--ink);border-radius:999px;
+  padding:12px 16px;font-weight:700;outline:none;
+}
+textarea.field{border-radius:20px;min-height:86px;resize:vertical}
+.field:focus{box-shadow:0 0 0 3px var(--dulce-claro)}
+.field.err{border-color:#C2381B;box-shadow:0 0 0 3px #f7c3b5}
+.err-msg{color:#C2381B;font-weight:800;font-size:13.5px;margin:6px 4px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two label.lab{margin-top:16px}
+.photo-pick{
+  position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/3;
+  border:var(--bw) dashed var(--ink);border-radius:22px;background:var(--crema-dulce);overflow:hidden;text-align:center;
+}
+.photo-pick img{width:100%;height:100%;object-fit:contain;background:var(--paper)}
+.photo-pick .ph-msg{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:900;padding:12px}
+.photo-pick .ph-msg svg{width:42px;height:42px}
+.photo-pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.photo-actions{display:flex;gap:8px;margin-top:8px;justify-content:center}
+.scores{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scores button{
+  aspect-ratio:1/1;border-radius:50%;border:var(--bw) solid var(--ink);background:var(--paper);
+  font-family:var(--f-title);font-weight:400;font-size:19px;transition:transform .12s ease,background .12s ease;
+}
+.scores button.on{background:var(--naranja);color:#fff;transform:scale(1.06)}
+.scores button.lo{background:var(--crema-dulce)}
+.fav-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;background:var(--paper);border:var(--bw) solid var(--ink);border-radius:999px;padding:8px 8px 8px 16px;font-weight:900}
+.switch{position:relative;width:58px;height:34px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.switch i{position:absolute;inset:0;border-radius:999px;border:2px solid var(--ink);background:var(--bg);transition:background .2s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);transition:transform .2s}
+.switch input:checked + i{background:var(--naranja)}
+.switch input:checked + i::after{transform:translateX(24px)}
+.form-actions{position:sticky;bottom:0;background:linear-gradient(rgba(246,238,224,0),var(--bg) 30%);padding:18px 0 4px;margin-top:10px}
+
+/* Ajustes */
+.set-card{margin-top:14px}
+.set-card h3{margin:0 0 10px;font-family:var(--f-title);font-weight:400;font-size:20px}
+.set-card p{margin:0 0 12px;font-weight:700;color:var(--ink-2);font-size:14.5px}
+.gato-preview{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.gato-preview .mascot-ring{width:96px;height:96px}
+.gato-preview .mascot-ring .mascot{width:84px;height:84px}
+.gato-preview .mascot-ring .acc{width:36px;height:36px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.swatch{width:40px;height:40px;border-radius:50%;border:var(--bw) solid var(--ink);transition:transform .15s ease}
+.swatch.on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink);transform:scale(1.05)}
+.acc-opts .pill svg{width:22px;height:22px;filter:url(#crayon)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.file-btn{position:relative;overflow:hidden}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.note{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:14px;color:var(--ink)}
+.note svg{flex:none;width:30px;height:30px;filter:url(#crayon)}
+
+/* Logros del gatito */
+.logros-card .lg-top{display:flex;align-items:center;gap:12px}
+.logros-card .lg-top b{font-family:var(--f-title);font-weight:400;font-size:26px;line-height:1}
+.logros-card .lg-top span{font-weight:800;color:var(--ink-2);font-size:14px}
+.bigprog{flex:1;height:16px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden}
+.bigprog i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--naranja) 0 8px,var(--naranja-2) 8px 16px);border-right:2px solid var(--ink)}
+.bigprog i[style*="width:0%"]{border-right:0}
+.lg-row{display:flex;gap:10px;margin-top:14px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+.lg-row::-webkit-scrollbar{display:none}
+.lg-row .badge{flex:none;width:78px}
+.lg-next{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border:2px dashed var(--ink);border-radius:16px;background:var(--crema-dulce);font-weight:800;font-size:14px}
+.lg-next .bcirc{width:44px;height:44px;flex:none}
+.lg-next .bcirc svg{width:26px;height:26px}
+.lg-next .tx{flex:1;min-width:0}
+.lg-next .tx b{display:block;font-weight:900}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px}
+.badge{text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;animation:pop .35s ease both}
+.bcirc{position:relative;width:74px;height:74px;border-radius:50%;border:var(--bw) solid var(--ink);background:var(--bc,#E9BC82);display:grid;place-items:center;box-shadow:0 3px 0 var(--ink)}
+.bcirc svg{width:44px;height:44px;filter:url(#crayon)}
+.badge.on .bcirc::before,.badge.on .bcirc::after{content:"";position:absolute;bottom:-12px;width:12px;height:16px;background:var(--naranja);border:2px solid var(--ink);z-index:-1}
+.badge.on .bcirc::before{left:16px;transform:rotate(18deg);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.badge.on .bcirc::after{right:16px;transform:rotate(-18deg);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.badge.off .bcirc{background:#EFE4D3;box-shadow:none;border-style:dashed}
+.badge.off .bcirc svg{filter:grayscale(1);opacity:.35}
+.badge.off .lock{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center}
+.badge.off .lock svg{width:14px;height:14px;filter:none;opacity:1}
+.badge b{font-weight:900;font-size:13.5px;line-height:1.15;margin-top:4px}
+.badge small{font-size:12px;color:var(--ink-2);font-weight:700;line-height:1.25}
+.bprog{width:72%;height:9px;border:2px solid var(--ink);border-radius:99px;background:var(--paper);overflow:hidden}
+.bprog i{display:block;height:100%;background:var(--naranja)}
+.dialog .dlg-top{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:4px 0 6px}
+.dialog .dlg-top .bcirc{width:84px;height:84px}
+.dialog .dlg-top .bcirc svg{width:50px;height:50px}
+.dialog.party{position:relative;overflow:hidden}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-14px;width:9px;height:14px;border:1.5px solid var(--ink);border-radius:2px;animation:caer 1.8s ease-in forwards}
+@keyframes caer{to{transform:translateY(460px) rotate(540deg);opacity:.2}}
+.lg-list{margin:4px 0 6px;padding:0;list-style:none;text-align:left}
+.lg-list li{margin:6px 0;font-weight:700;color:var(--ink-2)}
+.lg-list li b{color:var(--ink)}
+
+/* Diálogo de confirmación */
+.dialog-wrap{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(34,30,27,.5);animation:fade .2s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.dialog{width:100%;max-width:380px;background:var(--bg);border:var(--bw) solid var(--ink);border-radius:26px;padding:20px 18px 16px;text-align:center;animation:pop .25s ease both}
+.dialog h3{font-family:var(--f-title);font-weight:400;font-size:23px;margin:6px 0 8px}
+.dialog p,.dialog .dlg-p{margin:0 0 16px;font-weight:700;color:var(--ink-2)}
+.dialog .stack .btn{font-size:16px;padding:12px 16px}
+.dialog .dlg-doodle{width:56px;height:56px;margin:0 auto;filter:url(#crayon)}
+
+/* Aviso */
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-b) + 18px);z-index:70;
+  transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--ink);color:var(--paper);border-radius:999px;padding:11px 18px;font-weight:800;font-size:14.5px;
+  max-width:calc(100% - 32px);text-align:center;transition:opacity .25s ease,transform .25s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<!-- Filtros y dibujitos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="crayon" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="8" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.1" result="ga"/>
+      <feComposite in="d" in2="ga" operator="in"/>
+    </filter>
+    <filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <!-- Íconos de línea -->
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-album" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0V4ZM7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4M12 13.5V17M8.5 20.5h7M9.5 17h5v3.5h-5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M6.5 20v-6M11 20V8M15.5 20v-9M20 20V5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-heart-fill" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z" fill="currentColor" stroke="#221E1B" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="currentColor" stroke="#221E1B" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.8-2.5h6.4L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 9.5h16M4 14.5h16M10 9.5v10" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 4h7.5l8.5 8.5-7.5 7.5L4 11.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.5 14a4 4 0 0 0 7 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/></symbol>
+
+  <!-- Dibujitos de colores (estilo crayón) -->
+  <symbol id="d-paw" viewBox="0 0 32 32"><g fill="#B97B52" stroke="#221E1B" stroke-width="1.6"><ellipse cx="16" cy="21" rx="7" ry="6"/><ellipse cx="7.5" cy="13" rx="2.8" ry="3.4"/><ellipse cx="12.5" cy="8.5" rx="2.8" ry="3.4"/><ellipse cx="19.5" cy="8.5" rx="2.8" ry="3.4"/><ellipse cx="24.5" cy="13" rx="2.8" ry="3.4"/></g></symbol>
+  <symbol id="d-mate" viewBox="0 0 32 32"><path d="M18.5 3.5 21 2l-4.6 13" fill="none" stroke="#221E1B" stroke-width="3.4" stroke-linecap="round"/><path d="M18.5 3.5 21 2l-4.6 13" fill="none" stroke="#C9CDD1" stroke-width="1.8" stroke-linecap="round"/><path d="M7 13h18c1 6-.6 13-9 15-8.4-2-10-9-9-15Z" fill="#9A5A32" stroke="#221E1B" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 11.5h19v3h-19z" fill="#D7DADD" stroke="#221E1B" stroke-width="1.6"/><path d="M9 12.5h14" stroke="#5F7F3B" stroke-width="1.8"/></symbol>
+  <symbol id="d-alfajor" viewBox="0 0 32 32"><ellipse cx="16" cy="21.5" rx="12.5" ry="5.5" fill="#5A3528" stroke="#221E1B" stroke-width="1.8"/><path d="M4.2 17.5h23.6v3.4H4.2z" fill="#E8B06A" stroke="#221E1B" stroke-width="1.6"/><ellipse cx="16" cy="15" rx="12.5" ry="5.5" fill="#6B4030" stroke="#221E1B" stroke-width="1.8"/><path d="M9 14c2 1 4 1.2 6 .6M18 16.6c1.6.4 3 .2 4.4-.6" fill="none" stroke="#9C6B52" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="d-alfajor-blanco" viewBox="0 0 32 32"><ellipse cx="16" cy="21.5" rx="12.5" ry="5.5" fill="#FFF4E3" stroke="#221E1B" stroke-width="1.8"/><path d="M4.2 17.5h23.6v3.4H4.2z" fill="#E8B06A" stroke="#221E1B" stroke-width="1.6"/><ellipse cx="16" cy="15" rx="12.5" ry="5.5" fill="#FFFDF7" stroke="#221E1B" stroke-width="1.8"/><circle cx="11" cy="14" r=".9" fill="#B97B52"/><circle cx="19" cy="15.6" r=".9" fill="#8FA85C"/><circle cx="16" cy="13" r=".9" fill="#DD9A48"/></symbol>
+  <symbol id="d-cat" viewBox="0 0 32 32"><path d="M6 13 5 4.5l7 4.2M26 13l1-8.5-7 4.2" fill="#6E6660" stroke="#221E1B" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="16" cy="17.5" rx="11" ry="9.5" fill="#6E6660" stroke="#221E1B" stroke-width="1.8"/><path d="M16 14.5c-3.5 0-5.5 3-5.5 6.5 2 2.4 9 2.4 11 0 0-3.5-2-6.5-5.5-6.5Z" fill="#FFFDF7"/><path d="M10.5 16.2c1-.8 2.2-.8 3 0M18.5 16.2c1-.8 2.2-.8 3 0" fill="none" stroke="#221E1B" stroke-width="1.4" stroke-linecap="round"/><path d="M15 19.2h2l-1 1.1z" fill="#221E1B"/></symbol>
+  <symbol id="d-fish" viewBox="0 0 32 32"><path d="M4 16c5-7 14-8 19 0-5 8-14 7-19 0Z" fill="#B5AFA8" stroke="#221E1B" stroke-width="1.7"/><path d="M23 16l6-5v10z" fill="#B5AFA8" stroke="#221E1B" stroke-width="1.7" stroke-linejoin="round"/><circle cx="10" cy="14.6" r="1.3" fill="#221E1B"/></symbol>
+  <symbol id="d-heart" viewBox="0 0 32 32"><path d="M16 27S4.5 20 4.5 11.8A6 6 0 0 1 16 9a6 6 0 0 1 11.5 2.8C27.5 20 16 27 16 27Z" fill="#EE7426" stroke="#221E1B" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 11.5c.4-1.5 1.6-2.3 3-2.3" fill="none" stroke="#E9BC82" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="d-star" viewBox="0 0 32 32"><path d="m16 3.5 3.6 7.4 8 1.1-5.8 5.6 1.4 8L16 21.8l-7.2 3.8 1.4-8-5.8-5.6 8-1.1z" fill="#DD9A48" stroke="#221E1B" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="d-flower" viewBox="0 0 32 32"><g fill="#FFFDF7" stroke="#221E1B" stroke-width="1.6"><circle cx="16" cy="8" r="5"/><circle cx="24" cy="14" r="5"/><circle cx="21" cy="23.5" r="5"/><circle cx="11" cy="23.5" r="5"/><circle cx="8" cy="14" r="5"/></g><circle cx="16" cy="16.5" r="4.4" fill="#EE7426" stroke="#221E1B" stroke-width="1.6"/></symbol>
+  <symbol id="d-bow" viewBox="0 0 32 32"><path d="M16 16 4 9v14zM16 16l12-7v14z" fill="#8FA85C" stroke="#221E1B" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16" r="3.6" fill="#8FA85C" stroke="#221E1B" stroke-width="1.8"/></symbol>
+  <symbol id="d-rays" viewBox="0 0 44 44"><g stroke="#DD9A48" stroke-width="3.6" stroke-linecap="round"><path d="M31 8 36 3"/><path d="M25 5.5 26 0"/><path d="M34 15l6-2"/></g><g stroke="#221E1B" stroke-width="1" stroke-linecap="round" opacity=".35"><path d="M31 8 36 3"/><path d="M25 5.5 26 0"/><path d="M34 15l6-2"/></g></symbol>
+  <symbol id="drips" viewBox="0 0 400 54" preserveAspectRatio="none"><path d="M0 0H400V12 Q392.4 9.5 384.8 12.0 C383.8 28.2 385.5 38.9 378.1 38.9 C370.6 38.9 372.3 28.2 371.3 12.0 Q362.0 12.6 352.7 12.0 C351.7 18.9 353.5 23.5 344.9 23.5 C336.3 23.5 338.1 18.9 337.1 12.0 Q331.8 9.6 326.5 12.0 C325.5 19.1 327.3 23.8 318.3 23.8 C309.3 23.8 311.1 19.1 310.1 12.0 Q301.7 10.6 293.4 12.0 C292.4 19.9 294.4 25.2 283.2 25.2 C272.1 25.2 274.1 19.9 273.1 12.0 Q263.1 11.8 253.0 12.0 C252.0 27.0 254.1 37.0 242.3 37.0 C230.5 37.0 232.6 27.0 231.6 12.0 Q218.8 11.0 205.9 12.0 C204.9 31.4 206.6 44.3 199.7 44.3 C192.9 44.3 194.5 31.4 193.5 12.0 Q187.3 14.7 181.2 12.0 C180.2 22.8 181.8 30.0 174.6 30.0 C167.3 30.0 169.0 22.8 168.0 12.0 Q161.5 11.6 155.1 12.0 C154.1 28.0 156.0 38.6 146.2 38.6 C136.4 38.6 138.3 28.0 137.3 12.0 Q127.9 10.4 118.5 12.0 C117.5 18.9 119.2 23.5 112.2 23.5 C105.3 23.5 106.9 18.9 105.9 12.0 Q95.5 13.1 85.0 12.0 C84.0 22.9 85.8 30.2 76.9 30.2 C67.9 30.2 69.7 22.9 68.7 12.0 Q60.1 13.9 51.5 12.0 C50.5 30.4 52.2 42.7 44.0 42.7 C35.7 42.7 37.5 30.4 36.5 12.0 Q29.5 15.1 22.6 12.0 C21.6 26.2 23.5 35.7 13.7 35.7 C3.9 35.7 5.8 26.2 4.8 12.0 Q2.4 15.0 0 12Z" fill="currentColor" stroke="#221E1B" stroke-width="2.5" vector-effect="non-scaling-stroke"/></symbol>
+</svg>
+
+<svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="doodles" id="doodles" aria-hidden="true"></div>
+    <button class="icon-btn" data-act="settings" aria-label="Respaldo y ajustes"><svg><use href="#i-gear"/></svg></button>
+  </header>
+  <main id="main">
+    <section class="view" id="v-inicio" data-view="inicio"></section>
+    <section class="view" id="v-coleccion" data-view="coleccion" hidden></section>
+    <section class="view" id="v-ranking" data-view="ranking" hidden></section>
+    <section class="view" id="v-datos" data-view="datos" hidden></section>
+  </main>
+</div>
+
+<nav class="nav" aria-label="Secciones">
+  <button data-act="nav" data-view="inicio" class="on"><svg><use href="#i-home"/></svg><span>Inicio</span></button>
+  <button data-act="nav" data-view="coleccion"><svg><use href="#i-album"/></svg><span>Colección</span></button>
+  <button data-act="open-add" class="add" aria-label="Sumar un alfajor"><span class="fab"><svg><use href="#i-plus"/></svg></span><span class="lbl">Sumar</span></button>
+  <button data-act="nav" data-view="ranking"><svg><use href="#i-trophy"/></svg><span>Ranking</span></button>
+  <button data-act="nav" data-view="datos"><svg><use href="#i-chart"/></svg><span>Datos</span></button>
+</nav>
+
+<div class="overlay" id="overlay" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></div>
+<div id="dialog-root"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* =========================================================
+   Alfajorcitos · catálogo, colección y ranking de envoltorios
+   Datos: IndexedDB "alfajorcitos_db" (sin servidor)
+   ========================================================= */
+
+const DB_NAME = "alfajorcitos_db";
+const DB_VERSION = 1;
+const TIPOS = ["Dulce de leche","Chocolate","Blanco","Fruta","Mousse","Maicena","Triple","Artesanal","Otro"];
+const COLORES_GATO = [
+  {id:"naranja", hex:"#EE7426", nombre:"Naranja pato"},
+  {id:"caramelo", hex:"#DD9A48", nombre:"Caramelo"},
+  {id:"dulce", hex:"#E9BC82", nombre:"Dulce de leche"},
+  {id:"yerba", hex:"#5F7F3B", nombre:"Verde yerba"},
+  {id:"yerba-clara", hex:"#8FA85C", nombre:"Yerba clara"},
+  {id:"mate", hex:"#8B5232", nombre:"Marrón mate"},
+  {id:"gris", hex:"#6E6660", nombre:"Gris gatuno"},
+  {id:"blanco", hex:"#FFFDF7", nombre:"Blanco"},
+  {id:"termo", hex:"#221E1B", nombre:"Negro termo"}
+];
+const ACCESORIOS = [
+  {id:"ninguno", nombre:"Ninguno", sym:""},
+  {id:"mate", nombre:"Mate", sym:"d-mate"},
+  {id:"alfajor", nombre:"Alfajor", sym:"d-alfajor"},
+  {id:"corazon", nombre:"Corazón", sym:"d-heart"},
+  {id:"estrella", nombre:"Estrella", sym:"d-star"},
+  {id:"flor", nombre:"Flor", sym:"d-flower"},
+  {id:"monio", nombre:"Moñito", sym:"d-bow"},
+  {id:"pescado", nombre:"Pescadito", sym:"d-fish"}
+];
+const MASCOTA_ARCHIVO = "./img/mascota.png";
+
+/* ---------- Utilidades ---------- */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+const num1 = (n) => Number(n).toLocaleString("es-AR", {maximumFractionDigits:1, minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 1});
+const plural = (n, uno, varios) => n === 1 ? uno : varios;
+const icon = (id, cls="") => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const doodle = (id) => `<svg aria-hidden="true" viewBox="0 0 32 32"><use href="#${id}"/></svg>`;
+function precioFmt(p){
+  if (p == null || p === "" || isNaN(p)) return "";
+  try { return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(p); }
+  catch(e){ return "$ " + p; }
+}
+function fechaFmt(iso){
+  if (!iso) return "";
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return iso;
+  return `${m[3]}/${m[2]}/${m[1]}`;
+}
+function hoyISO(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function parsePrecio(txt){
+  let s = String(txt || "").replace(/[$\s]/g, "").replace(/ARS/i, "");
+  if (!s) return null;
+  if (s.includes(".") && s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  else if (s.includes(",")) s = s.replace(",", ".");
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  const n = Number(s);
+  return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : NaN;
+}
+function siNo(v){ return v === true ? "Sí" : v === false ? "No" : ""; }
+
+/* ---------- Base de datos (IndexedDB) ---------- */
+let dbp = null;
+function openDB(){
+  if (dbp) return dbp;
+  dbp = new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains("alfajores")) {
+        const st = db.createObjectStore("alfajores", {keyPath:"id"});
+        st.createIndex("creado", "creado");
+      }
+      if (!db.objectStoreNames.contains("ajustes")) db.createObjectStore("ajustes", {keyPath:"clave"});
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+  return dbp;
+}
+async function tx(store, mode, fn){
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const t = db.transaction(store, mode);
+    const st = t.objectStore(store);
+    let result;
+    const r = fn(st);
+    if (r && "onsuccess" in r) r.onsuccess = () => { result = r.result; };
+    t.oncomplete = () => resolve(result);
+    t.onerror = () => reject(t.error);
+    t.onabort = () => reject(t.error || new Error("Transacción cancelada"));
+  });
+}
+const DB = {
+  all: () => tx("alfajores", "readonly", st => st.getAll()),
+  put: (item) => tx("alfajores", "readwrite", st => st.put(item)),
+  putMany: (items) => tx("alfajores", "readwrite", st => { items.forEach(i => st.put(i)); }),
+  del: (id) => tx("alfajores", "readwrite", st => st.delete(id)),
+  clear: () => tx("alfajores", "readwrite", st => st.clear()),
+  getSet: async (k) => { const r = await tx("ajustes", "readonly", st => st.get(k)); return r ? r.valor : undefined; },
+  setSet: (k, v) => tx("ajustes", "readwrite", st => st.put({clave:k, valor:v})),
+  delSet: (k) => tx("ajustes", "readwrite", st => st.delete(k))
+};
+
+/* ---------- Estado ---------- */
+const S = {
+  items: [],
+  view: "inicio",
+  f: {q:"", puntaje:"todos", marca:"", tipo:"", fav:false, orden:"recientes"},
+  rankTab: "top",
+  gato: {nombre:"", color:"naranja", accesorio:"ninguno"},
+  mascotaBlob: null,
+  mascotaURL: null,
+  logros: {}
+};
+const fotoURLs = new Map();
+function fotoURL(item){
+  if (!item || !item.foto) return "";
+  const c = fotoURLs.get(item.id);
+  if (c && c.blob === item.foto) return c.url;
+  if (c) URL.revokeObjectURL(c.url);
+  const url = URL.createObjectURL(item.foto);
+  fotoURLs.set(item.id, {blob:item.foto, url});
+  return url;
+}
+function soltarFoto(id){ const c = fotoURLs.get(id); if (c){ URL.revokeObjectURL(c.url); fotoURLs.delete(id); } }
+const byId = (id) => S.items.find(i => i.id === id);
+
+/* ---------- Cálculos ---------- */
+function puntuados(list = S.items){ return list.filter(i => typeof i.puntaje === "number"); }
+function promedio(list = S.items){
+  const p = puntuados(list);
+  return p.length ? p.reduce((a, i) => a + i.puntaje, 0) / p.length : null;
+}
+function marcasTop(list = S.items){
+  const m = new Map();
+  list.forEach(i => {
+    const k = norm(i.marca); if (!k) return;
+    if (!m.has(k)) m.set(k, {n:0, nombres:new Map()});
+    const e = m.get(k); e.n++; e.nombres.set(i.marca.trim(), (e.nombres.get(i.marca.trim()) || 0) + 1);
+  });
+  if (!m.size) return null;
+  const max = Math.max(...[...m.values()].map(e => e.n));
+  const marcas = [...m.values()].filter(e => e.n === max).map(e => [...e.nombres.entries()].sort((a,b) => b[1]-a[1])[0][0]).sort((a,b) => a.localeCompare(b, "es"));
+  return {marcas, n:max};
+}
+function mejores(list = S.items){
+  const p = puntuados(list); if (!p.length) return null;
+  const max = Math.max(...p.map(i => i.puntaje));
+  return {items: p.filter(i => i.puntaje === max).sort((a,b) => a.nombre.localeCompare(b.nombre, "es")), puntaje:max};
+}
+function ranking(list = S.items){
+  const p = puntuados(list).slice().sort((a,b) => b.puntaje - a.puntaje || a.nombre.localeCompare(b.nombre, "es") || a.creado.localeCompare(b.creado));
+  const cuenta = new Map(); p.forEach(i => cuenta.set(i.puntaje, (cuenta.get(i.puntaje) || 0) + 1));
+  let pos = 0, prev = null;
+  return p.map((it, idx) => {
+    if (it.puntaje !== prev){ pos = idx + 1; prev = it.puntaje; }
+    return {item:it, pos, empate:cuenta.get(it.puntaje)};
+  });
+}
+function marcasLista(){
+  const m = new Map();
+  S.items.forEach(i => { const k = norm(i.marca); if (k && !m.has(k)) m.set(k, i.marca.trim()); });
+  return [...m.entries()].sort((a,b) => a[1].localeCompare(b[1], "es"));
+}
+function porCreado(list){ return list.slice().sort((a,b) => b.creado.localeCompare(a.creado)); }
+
+/* ---------- Logros del gatito ---------- */
+const LOGROS = [
+  {id:"primer-bocado", nombre:"Primer bocado", desc:"Cargaste tu primer alfajor.", ic:"d-alfajor", col:"#E9BC82", meta:1, val:c => c.n},
+  {id:"merienda", nombre:"Merienda completa", desc:"Juntaste 5 alfajores.", ic:"d-mate", col:"#5F7F3B", meta:5, val:c => c.n},
+  {id:"docena", nombre:"Una docena", desc:"Llegaste a 12 alfajores.", ic:"d-alfajor-blanco", col:"#DD9A48", meta:12, val:c => c.n},
+  {id:"coleccionista", nombre:"Coleccionista", desc:"25 alfajores en el álbum.", ic:"d-star", col:"#EE7426", meta:25, val:c => c.n},
+  {id:"gran-album", nombre:"Gran álbum", desc:"50 alfajores. ¡Qué colección!", ic:"d-star", col:"#8FA85C", meta:50, val:c => c.n},
+  {id:"leyenda", nombre:"Leyenda alfajorera", desc:"100 alfajores. Sos historia viva.", ic:"d-heart", col:"#B97B52", meta:100, val:c => c.n},
+  {id:"picoteo", nombre:"Picoteo de marcas", desc:"Probaste 3 marcas distintas.", ic:"d-paw", col:"#B97B52", meta:3, val:c => c.marcas},
+  {id:"trotamarcas", nombre:"Trotamarcas", desc:"Probaste 10 marcas distintas.", ic:"d-paw", col:"#5F7F3B", meta:10, val:c => c.marcas},
+  {id:"variadito", nombre:"Variadito", desc:"Probaste 4 tipos distintos.", ic:"d-alfajor", col:"#8FA85C", meta:4, val:c => c.tipos},
+  {id:"de-todo", nombre:"Probé de todo", desc:"Probaste los 8 tipos (sin contar Otro).", ic:"d-flower", col:"#DD9A48", meta:8, val:c => c.tiposSinOtro},
+  {id:"tres-pisos", nombre:"Tres pisos", desc:"Probaste un alfajor triple.", ic:"d-alfajor", col:"#E9BC82", meta:1, val:c => c.triple},
+  {id:"hecho-a-mano", nombre:"Hecho a mano", desc:"Probaste un alfajor artesanal.", ic:"d-flower", col:"#5F7F3B", meta:1, val:c => c.artesanal},
+  {id:"un-diez", nombre:"Un diez", desc:"Le pusiste 10 a un alfajor.", ic:"d-star", col:"#DD9A48", meta:1, val:c => c.diez},
+  {id:"sincericidio", nombre:"Sincericidio", desc:"Le pusiste 4 o menos a uno. Alguien tenía que decirlo.", ic:"d-fish", col:"#8FA85C", meta:1, val:c => c.bajos},
+  {id:"jurado", nombre:"Jurado del alfajor", desc:"Puntuaste 10 alfajores.", ic:"d-star", col:"#EE7426", meta:10, val:c => c.puntuados},
+  {id:"nada-sin-nota", nombre:"Nada sin nota", desc:"Todos tus alfajores tienen puntaje (con 5 o más cargados).", ic:"d-cat", col:"#E9BC82", meta:1, val:c => (c.n >= 5 && c.puntuados === c.n) ? 1 : 0,
+    pista:c => c.n < 5 ? `Cargá ${5 - c.n} más y puntuá todos` : `Te ${c.n - c.puntuados === 1 ? "falta puntuar 1" : `faltan puntuar ${c.n - c.puntuados}`}`},
+  {id:"clic", nombre:"Clic", desc:"Le sacaste foto a tu primer envoltorio.", ic:"d-cat", col:"#B97B52", meta:1, val:c => c.fotos},
+  {id:"paparazzi", nombre:"Paparazzi de envoltorios", desc:"10 alfajores con foto.", ic:"d-cat", col:"#8FA85C", meta:10, val:c => c.fotos},
+  {id:"corazon", nombre:"Corazón de dulce de leche", desc:"Marcaste 5 favoritos.", ic:"d-heart", col:"#B97B52", meta:5, val:c => c.favs},
+  {id:"pluma", nombre:"Pluma golosa", desc:"Escribiste 5 reseñas.", ic:"d-bow", col:"#DD9A48", meta:5, val:c => c.resenas},
+  {id:"vuelvo-seguro", nombre:"Vuelvo seguro", desc:"5 alfajores que volverías a comprar.", ic:"d-bow", col:"#5F7F3B", meta:5, val:c => c.recompra},
+  {id:"maraton", nombre:"Maratón de merienda", desc:"Probaste 3 alfajores el mismo día.", ic:"d-mate", col:"#EE7426", meta:3, val:c => c.maxDia},
+  {id:"bautismo", nombre:"Bautismo gatuno", desc:"Le pusiste nombre a tu gatito.", ic:"d-cat", col:"#DD9A48", meta:1, val:c => c.gatoNombre},
+  {id:"a-salvo", nombre:"A salvo", desc:"Exportaste tu primer respaldo.", ic:"d-mate", col:"#8FA85C", meta:1, val:c => c.respaldo}
+];
+function contexto(){
+  const it = S.items;
+  const marcas = new Set(it.map(i => norm(i.marca)).filter(Boolean));
+  const tipos = new Set(it.map(i => i.tipo).filter(Boolean));
+  const dias = new Map();
+  it.forEach(i => { const k = i.fecha || (i.creado || "").slice(0, 10); if (k) dias.set(k, (dias.get(k) || 0) + 1); });
+  return {
+    n: it.length,
+    marcas: marcas.size,
+    tipos: tipos.size,
+    tiposSinOtro: [...tipos].filter(t => t !== "Otro").length,
+    triple: it.filter(i => i.tipo === "Triple").length,
+    artesanal: it.filter(i => i.tipo === "Artesanal").length,
+    diez: it.filter(i => i.puntaje === 10).length,
+    bajos: it.filter(i => typeof i.puntaje === "number" && i.puntaje <= 4).length,
+    puntuados: puntuados().length,
+    fotos: it.filter(i => i.foto).length,
+    favs: it.filter(i => i.favorito).length,
+    resenas: it.filter(i => i.resena).length,
+    recompra: it.filter(i => i.recompra === true).length,
+    maxDia: dias.size ? Math.max(...dias.values()) : 0,
+    gatoNombre: (S.gato.nombre || "").trim() ? 1 : 0,
+    respaldo: S.logros["a-salvo"] ? 1 : 0
+  };
+}
+function estadoLogros(){
+  const c = contexto();
+  return LOGROS.map(l => {
+    const v = Math.min(l.val(c), l.meta);
+    return {l, v, gan: !!S.logros[l.id], fecha: S.logros[l.id] || null, pista: l.pista ? l.pista(c) : ""};
+  });
+}
+async function evaluarLogros(opts={}){
+  const nuevos = [];
+  estadoLogros().forEach(e => { if (!e.gan && e.v >= e.l.meta){ S.logros[e.l.id] = new Date().toISOString(); nuevos.push(e.l); } });
+  if (opts.forzar) opts.forzar.forEach(id => { const l = LOGROS.find(x => x.id === id); if (l && !S.logros[id]){ S.logros[id] = new Date().toISOString(); nuevos.push(l); } });
+  if (nuevos.length){
+    try { await DB.setSet("logros", {...S.logros}); } catch(_){}
+    renderInicio(); if (sheetKind === "logros") openLogros();
+    if (!opts.silencioso) celebrar(nuevos);
+  }
+  return nuevos;
+}
+function bcirc(l, gan){
+  return `<span class="bcirc" style="--bc:${l.col}"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#${l.ic}"/></svg>${gan ? "" : `<span class="lock">${icon("i-lock")}</span>`}</span>`;
+}
+function badgeHTML(e, i=0){
+  const sub = e.gan
+    ? `<small>${esc(e.l.desc)}</small><small>${esc(new Date(e.fecha).toLocaleDateString("es-AR"))}</small>`
+    : `<small>${esc(e.l.desc)}</small>${e.l.meta > 1 ? `<span class="bprog" aria-hidden="true"><i style="width:${Math.round(e.v / e.l.meta * 100)}%"></i></span><small>${e.v} de ${e.l.meta}</small>` : (e.pista ? `<small>${esc(e.pista)}</small>` : "")}`;
+  return `<div class="badge ${e.gan ? "on" : "off"}" style="animation-delay:${Math.min(i, 20) * 25}ms" aria-label="${esc(e.l.nombre)}${e.gan ? ", conseguido" : ", bloqueado"}">${bcirc(e.l, e.gan)}<b>${esc(e.l.nombre)}</b>${sub}</div>`;
+}
+function proximoLogro(est){
+  const pend = est.filter(e => !e.gan);
+  if (!pend.length) return null;
+  return pend.slice().sort((a, b) => (b.v / b.l.meta) - (a.v / a.l.meta) || a.l.meta - b.l.meta)[0];
+}
+function seccionLogros(){
+  const est = estadoLogros();
+  const gan = est.filter(e => e.gan).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const pct = Math.round(gan.length / LOGROS.length * 100);
+  const prox = proximoLogro(est);
+  return `<div class="section with-deco">
+    <div class="section-head"><h3>Logros del gatito</h3><button class="link" data-act="logros">Ver todos</button></div>
+    <button class="card logros-card pressable" data-act="logros" style="width:100%;text-align:left;display:block">
+      <div class="lg-top"><b>${gan.length}<span style="font-family:var(--f-body)"> / ${LOGROS.length}</span></b><span class="bigprog" role="img" aria-label="${gan.length} de ${LOGROS.length} logros"><i style="width:${pct}%"></i></span></div>
+      ${gan.length ? `<div class="lg-row">${gan.slice(0, 6).map((e, i) => `<div class="badge on" style="animation-delay:${i * 40}ms">${bcirc(e.l, true)}<b style="font-size:12px">${esc(e.l.nombre)}</b></div>`).join("")}</div>` : `<p class="muted-note" style="margin-top:10px">Tu gatito reparte insignias a medida que completás el álbum.</p>`}
+      ${prox ? `<div class="lg-next">${bcirc(prox.l, false)}<span class="tx"><b>Próximo: ${esc(prox.l.nombre)}</b>${prox.l.meta > 1 ? `${prox.v} de ${prox.l.meta} · ${esc(prox.l.desc)}` : esc(prox.pista || prox.l.desc)}</span></div>` : `<div class="lg-next" style="border-style:solid;background:var(--caramelo)"><span class="tx"><b>¡Conseguiste todos los logros!</b>Tu gatito está orgullosísimo.</span></div>`}
+    </button>
+  </div>`;
+}
+function openLogros(){
+  const est = estadoLogros();
+  const gan = est.filter(e => e.gan), pend = est.filter(e => !e.gan);
+  const y = sheetKind === "logros" ? $("#sheet").scrollTop : 0;
+  openSheet(`${sheetHead("Logros del gatito")}
+    <div class="card logros-card"><div class="lg-top"><b>${gan.length}<span style="font-family:var(--f-body)"> / ${LOGROS.length}</span></b><span class="bigprog"><i style="width:${Math.round(gan.length / LOGROS.length * 100)}%"></i></span></div>
+    <p class="muted-note" style="margin-top:8px">Los logros que ganás quedan para siempre, aunque después borres alfajores. Viajan en tu respaldo.</p></div>
+    ${gan.length ? `<div class="section"><div class="section-head"><h3>Conseguidos</h3></div><div class="badges">${gan.map((e, i) => badgeHTML(e, i)).join("")}</div></div>` : ""}
+    ${pend.length ? `<div class="section"><div class="section-head"><h3>Por conseguir</h3></div><div class="badges">${pend.map((e, i) => badgeHTML(e, i)).join("")}</div></div>` : ""}`, "logros");
+  if (y) $("#sheet").scrollTop = y;
+}
+function celebrar(lista){
+  const colores = ["#EE7426","#DD9A48","#B97B52","#8FA85C","#5F7F3B","#E9BC82"];
+  const conf = Array.from({length:18}, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${colores[i % colores.length]};animation-delay:${(i % 6) * 0.12}s"></i>`).join("");
+  const uno = lista.length === 1;
+  return dialogo({
+    titulo: uno ? "¡Nuevo logro!" : `¡${lista.length} logros nuevos!`,
+    top: `<div class="confetti" aria-hidden="true">${conf}</div><div class="dlg-top">${lista.slice(0, 3).map(l => bcirc(l, true)).join("")}</div>`,
+    texto: uno ? `<b>${esc(lista[0].nombre)}</b><br>${esc(lista[0].desc)}` : `<ul class="lg-list">${lista.map(l => `<li><b>${esc(l.nombre)}:</b> ${esc(l.desc)}</li>`).join("")}</ul>`,
+    clase: "party",
+    botones: [{texto:`¡Miau, gracias${S.gato.nombre ? ", " + esc(S.gato.nombre.trim()) : ""}!`, cls:"primary", valor:true}, {texto:"Ver mis logros", valor:"ver"}]
+  }).then(v => { if (v === "ver") openLogros(); });
+}
+function limpiarLogros(raw){
+  const out = {};
+  if (raw && typeof raw === "object") Object.keys(raw).forEach(k => {
+    if (LOGROS.some(l => l.id === k) && typeof raw[k] === "string" && !isNaN(new Date(raw[k]))) out[k] = new Date(raw[k]).toISOString();
+  });
+  return out;
+}
+
+/* ---------- Mascota / gatito ---------- */
+function colorGato(){ return (COLORES_GATO.find(c => c.id === S.gato.color) || COLORES_GATO[0]).hex; }
+function nombreGato(){ return (S.gato.nombre || "").trim() || "tu gatito"; }
+function mascotSrc(){ return S.mascotaURL || MASCOTA_ARCHIVO; }
+function accSvg(){
+  const a = ACCESORIOS.find(x => x.id === S.gato.accesorio);
+  return a && a.sym ? `<svg class="acc" viewBox="0 0 32 32" aria-hidden="true"><use href="#${a.sym}"/></svg>` : "";
+}
+function mascotRing(extraCls=""){
+  return `<div class="mascot-ring ${extraCls}">
+    <img class="mascot" data-mascota src="${esc(mascotSrc())}" alt="${esc(S.gato.nombre ? "Mascota: " + S.gato.nombre : "Mi mascota")}" hidden>
+    <svg class="placeholder-cat" viewBox="0 0 32 32" aria-hidden="true"><use href="#d-cat"/></svg>
+    ${accSvg()}
+  </div>`;
+}
+function wireMascots(root=document){
+  $$("img[data-mascota]", root).forEach(img => {
+    const ring = img.closest(".mascot-ring");
+    const ph = ring && ring.querySelector(".placeholder-cat");
+    const ok = () => { img.hidden = false; if (ph) ph.style.display = "none"; };
+    const ko = () => { img.hidden = true; if (ph) ph.style.display = ""; };
+    if (img.complete && img.naturalWidth > 0) ok();
+    img.addEventListener("load", ok, {once:true});
+    img.addEventListener("error", ko, {once:true});
+  });
+  $$("img[data-opt]", root).forEach(img => {
+    if (img.dataset.wired) return; img.dataset.wired = "1";
+    const ok = () => img.classList.add("ok");
+    if (img.complete && img.naturalWidth > 0) ok();
+    img.addEventListener("load", ok, {once:true});
+    img.addEventListener("error", () => img.remove(), {once:true});
+  });
+}
+function aplicarColorGato(){ document.documentElement.style.setProperty("--gato", colorGato()); }
+function decoImg(file, alt, cls, style=""){
+  return `<img data-opt class="${cls}" src="./img/${file}" alt="${esc(alt)}" style="${style}" loading="lazy">`;
+}
+
+/* ---------- Piezas visuales ---------- */
+function noImg(tipo){
+  const sym = norm(tipo) === "blanco" ? "d-alfajor-blanco" : "d-alfajor";
+  return `<div class="noimg"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#${sym}"/></svg></div>`;
+}
+function fotoOrNo(item){
+  const u = fotoURL(item);
+  return u ? `<img src="${u}" alt="Envoltorio de ${esc(item.nombre)}" loading="lazy">` : noImg(item.tipo);
+}
+function scoreBadge(p){
+  if (typeof p !== "number") return `<span class="score none">Sin puntaje</span>`;
+  const cls = p >= 8 ? "top" : p <= 4 ? "low" : "";
+  return `<span class="score ${cls}">${icon("i-star")}${p}/10</span>`;
+}
+function titulo(texto, sub, h="h2"){
+  return `<div class="hero-title">
+    <svg class="rays l" viewBox="0 0 44 44" aria-hidden="true"><use href="#d-rays"/></svg>
+    <${h}>${esc(texto)}</${h}>
+    ${sub ? `<p class="sub">${sub}</p>` : ""}
+    <svg class="rays r" viewBox="0 0 44 44" aria-hidden="true"><use href="#d-rays"/></svg>
+  </div>`;
+}
+function acard(item, i=0){
+  return `<button class="acard pressable" data-act="open-ficha" data-id="${esc(item.id)}" style="animation-delay:${Math.min(i,12)*35}ms" aria-label="${esc(item.nombre)}">
+    <div class="ph">${fotoOrNo(item)}${item.favorito ? `<span class="fav" title="Favorito">${icon("i-heart-fill")}</span>` : ""}</div>
+    <div class="info"><b>${esc(item.nombre)}</b><span>${esc(item.marca || "Sin marca")}</span>${scoreBadge(item.puntaje)}</div>
+  </button>`;
+}
+function row(item, sub, right){
+  return `<button class="row pressable" data-act="open-ficha" data-id="${esc(item.id)}">
+    <span class="av">${fotoOrNo(item)}</span>
+    <span class="tx"><b>${esc(item.nombre)}</b><span>${sub}</span></span>
+    ${right || icon("i-chev", "chev")}
+  </button>`;
+}
+function emptyState(titulo, texto, opts={}){
+  return `<div class="card empty with-deco">
+    ${opts.img ? decoImg(opts.img, "", "deco-inline") : ""}
+    ${opts.mascot ? `<div style="display:flex;justify-content:center">${mascotRing()}</div>` : ""}
+    <div class="doodle-set">${doodle("d-alfajor")}${doodle("d-mate")}${doodle("d-paw")}</div>
+    <h3>${titulo}</h3>
+    <p>${texto}</p>
+    ${opts.btn === false ? "" : `<button class="btn primary" data-act="${opts.act || "open-add"}">${icon(opts.icon || "i-plus")}${opts.btnText || "Cargar mi primer alfajor"}</button>`}
+  </div>`;
+}
+
+/* ---------- Encabezado: fila de dibujitos ---------- */
+function renderDoodles(){
+  const seq = ["d-paw","d-mate","d-alfajor","d-cat","d-fish","d-paw","d-alfajor-blanco","d-mate","d-heart","d-cat","d-paw","d-alfajor","d-star","d-mate","d-fish","d-paw"];
+  $("#doodles").innerHTML = seq.map(s => `<svg viewBox="0 0 32 32"><use href="#${s}"/></svg>`).join("");
+}
+
+/* ---------- Vista: Inicio ---------- */
+function frase(){
+  const n = S.items.length, nom = esc(nombreGato());
+  if (!n) return `¡Hola! Soy ${nom}. Todavía no tenemos alfajores en el álbum. ¿Cargamos el primero?`;
+  const pr = promedio(), sp = n - puntuados().length;
+  const op = [];
+  op.push(`Ya juntamos ${n} ${plural(n, "envoltorio", "envoltorios")}. ¡Qué álbum!`);
+  if (pr != null) op.push(`Tu promedio es ${num1(pr)}. Exigente pero justo.`);
+  if (sp > 0) op.push(`Hay ${sp} sin puntuar. Yo los probaría de nuevo, por las dudas.`);
+  const fav = S.items.filter(i => i.favorito).length;
+  if (fav) op.push(`Tenés ${fav} ${plural(fav, "favorito", "favoritos")}. Yo me pido uno con el mate.`);
+  return op[(new Date().getDate() + n) % op.length];
+}
+function renderInicio(){
+  const el = $("#v-inicio");
+  const n = S.items.length;
+  const pr = promedio();
+  if (!n){
+    el.innerHTML = `${titulo("Alfajorcitos", "Mi álbum de envoltorios", "h1")}
+      <div class="hero">
+        <svg class="drips" viewBox="0 0 400 54" preserveAspectRatio="none" aria-hidden="true"><use href="#drips"/></svg>
+        <div class="hero-body">${mascotRing()}<div class="bubble"><span class="who">${esc(nombreGato())}</span><br>${frase()}</div></div>
+      </div>
+      <div class="section">${emptyState("Tu álbum está esperando", "Sacale una foto al envoltorio, ponele un puntaje y empezá tu colección.", {img:"gato-durmiendo.png"})}</div>
+      ${seccionLogros()}
+      <div class="section with-deco" style="text-align:center">${decoImg("mate.png","","deco-inline")}</div>`;
+    wireMascots(el); return;
+  }
+  const best = mejores(), mt = marcasTop();
+  const gust = S.items.filter(i => i.gusto === true).length;
+  const rec = S.items.filter(i => i.recompra === true).length;
+  const p = puntuados();
+  const tipos = new Map(); S.items.forEach(i => { if (i.tipo) tipos.set(i.tipo, (tipos.get(i.tipo) || 0) + 1); });
+  const tiposArr = [...tipos.entries()].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0], "es"));
+  const favs = S.items.filter(i => i.favorito).length;
+  const sinP = n - p.length;
+  const top = ranking().slice(0, 3);
+  const ult = porCreado(S.items).slice(0, 8);
+
+  let rango = "";
+  if (p.length){
+    const min = Math.min(...p.map(i => i.puntaje)), max = Math.max(...p.map(i => i.puntaje));
+    const pct = (v) => ((v - 1) / 9) * 100;
+    rango = `<div class="range" role="img" aria-label="Puntajes de ${min} a ${max}, promedio ${num1(pr)}">
+        <div class="track"></div>
+        <div class="fill" style="left:${pct(min)}%;width:${Math.max(pct(max)-pct(min), 0)}%;${min===max?"min-width:14px;margin-left:-7px":""}"></div>
+        <div class="pin" style="left:${pct(pr)}%"><i></i></div>
+      </div>
+      <div class="ticks" style="margin:0 6px">${[1,2,3,4,5,6,7,8,9,10].map(x => `<span>${x}</span>`).join("")}</div>
+      <div class="range-legend"><span><i class="dot" style="background:var(--dulce-claro)"></i>Mín. ${min} · Máx. ${max}</span><span><i class="dot" style="background:var(--naranja)"></i>Promedio ${num1(pr)}</span></div>`;
+  } else {
+    rango = `<p class="muted-note">Cuando puntúes alguno, acá vas a ver del más bajo al más alto, con tu promedio marcado.</p>`;
+  }
+
+  el.innerHTML = `${titulo("Alfajorcitos", `${n} ${plural(n, "alfajor", "alfajores")} · ${pr != null ? "promedio " + num1(pr) : "sin puntajes todavía"}`, "h1")}
+    <div class="hero">
+      <svg class="drips" viewBox="0 0 400 54" preserveAspectRatio="none" aria-hidden="true"><use href="#drips"/></svg>
+      <div class="hero-body">${mascotRing()}<div class="bubble"><span class="who">${esc(nombreGato())}</span><br>${frase()}</div></div>
+      <div class="hero-stats">
+        <div><b>${n}</b><span>${plural(n, "registrado", "registrados")}</span></div>
+        <div><b>${pr != null ? num1(pr) : "—"}</b><span>promedio</span></div>
+        <div><b>${favs}</b><span>${plural(favs, "favorito", "favoritos")}</span></div>
+      </div>
+    </div>
+
+    <div class="section grid2">
+      <button class="mini pressable" ${best ? `data-act="open-ficha" data-id="${esc(best.items[0].id)}"` : `data-act="shortcut-sinp"`}>
+        <span class="k">${icon("i-trophy")}Mejor puntuado</span>
+        ${best ? `<span class="v">${esc(best.items[0].nombre)}</span><span class="d">${best.puntaje}/10${best.items.length > 1 ? ` · empatado con ${best.items.length - 1} más` : ""}</span>` : `<span class="v na">Todavía ninguno tiene puntaje</span>`}
+      </button>
+      <button class="mini pressable" ${mt ? `data-act="filter-marca" data-marca="${esc(mt.marcas[0])}"` : `data-act="nav" data-view="coleccion"`}>
+        <span class="k">${icon("i-tag")}Marca más repetida</span>
+        ${mt ? `<span class="v">${esc(mt.marcas.join(" · "))}</span><span class="d">${mt.n} ${plural(mt.n, "alfajor", "alfajores")}${mt.marcas.length > 1 ? " cada una" : ""}</span>` : `<span class="v na">Cargá marcas para verla</span>`}
+      </button>
+      <div class="mini"><span class="k">${icon("i-smile")}Me gustaron</span><span class="v">${gust}</span><span class="d">de ${n} ${plural(n, "probado", "probados")}</span></div>
+      <div class="mini"><span class="k">${icon("i-bag")}Volvería a comprar</span><span class="v">${rec}</span><span class="d">de ${n} ${plural(n, "probado", "probados")}</span></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h3>Rango de puntajes</h3></div>
+      <div class="card with-deco">${decoImg("mate.png", "", "deco-float", "right:-6px;top:-58px;width:70px")}${rango}</div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h3>Tipos que probé</h3></div>
+      ${tiposArr.length ? `<div class="circles">${tiposArr.map(([t, c]) => `<button class="circle pressable" data-act="filter-tipo" data-tipo="${esc(t)}"><b>${c}</b>${esc(t)}</button>`).join("")}</div>`
+        : `<p class="muted-note">Elegí el tipo al cargar cada alfajor y acá van a aparecer.</p>`}
+    </div>
+
+    <div class="section">
+      <div class="pills">
+        <button class="pill" data-act="shortcut-fav">${icon("i-heart")}Favoritos · ${favs}</button>
+        <button class="pill" data-act="shortcut-sinp">${icon("i-star")}Sin puntuar · ${sinP}</button>
+      </div>
+    </div>
+
+    <div class="section with-deco">
+      ${decoImg("gato-trofeo.png", "", "deco-float", "right:4px;top:-34px;width:74px")}
+      <div class="section-head"><h3>Los mejor puntuados</h3><button class="link" data-act="nav" data-view="ranking">Ver ranking</button></div>
+      ${top.length ? top.map(r => row(r.item, `${esc(r.item.marca || "Sin marca")} · puesto ${r.pos}${r.empate > 1 ? " (empate)" : ""}`, `<span class="score-big">${r.item.puntaje}<small>/10</small></span>`)).join("")
+        : `<p class="muted-note">Puntuá tus alfajores para armar el podio.</p>`}
+    </div>
+
+    ${seccionLogros()}
+
+    <div class="section">
+      <div class="section-head"><h3>Últimos agregados</h3><button class="link" data-act="nav" data-view="coleccion">Ver todos</button></div>
+      <div class="hscroll">${ult.map((it, i) => acard(it, i)).join("")}</div>
+    </div>`;
+  wireMascots(el);
+}
+
+/* ---------- Vista: Colección ---------- */
+function filtrosActivos(){ const f = S.f; return !!(f.q || f.puntaje !== "todos" || f.marca || f.tipo || f.fav); }
+function aplicarFiltros(){
+  const f = S.f, q = norm(f.q);
+  let list = S.items.filter(i => {
+    if (q && !(norm(i.nombre).includes(q) || norm(i.marca).includes(q))) return false;
+    if (f.fav && !i.favorito) return false;
+    if (f.marca && norm(i.marca) !== f.marca) return false;
+    if (f.tipo && i.tipo !== f.tipo) return false;
+    const p = i.puntaje;
+    switch (f.puntaje){
+      case "9-10": if (!(p >= 9)) return false; break;
+      case "7-8": if (!(p >= 7 && p <= 8)) return false; break;
+      case "5-6": if (!(p >= 5 && p <= 6)) return false; break;
+      case "1-4": if (!(p >= 1 && p <= 4)) return false; break;
+      case "sin": if (typeof p === "number") return false; break;
+    }
+    return true;
+  });
+  if (f.orden === "puntaje") list.sort((a,b) => (b.puntaje ?? -1) - (a.puntaje ?? -1) || b.creado.localeCompare(a.creado));
+  else if (f.orden === "antiguos") list.sort((a,b) => a.creado.localeCompare(b.creado));
+  else list.sort((a,b) => b.creado.localeCompare(a.creado));
+  return list;
+}
+function renderColeccion(keepFocus){
+  const el = $("#v-coleccion");
+  const n = S.items.length;
+  if (!n){
+    el.innerHTML = `${titulo("Mi colección", "Tu álbum de envoltorios")}
+      <div class="section">${emptyState("Todavía no hay envoltorios", "Cada alfajor que cargues aparece acá como una figurita, con su foto y su puntaje.", {img:"gato-album.png"})}</div>`;
+    wireMascots(el); return;
+  }
+  const f = S.f;
+  // Si se borró la marca filtrada, la limpio
+  if (f.marca && !marcasLista().some(([k]) => k === f.marca)) f.marca = "";
+  const list = aplicarFiltros();
+  const sel = (v, cur) => v === cur ? "selected" : "";
+  const head = `${titulo("Mi colección", `${n} ${plural(n, "alfajor", "alfajores")} en el álbum`)}
+    <div class="section" style="margin-top:14px">
+      <label class="search">${icon("i-search")}<span class="sr-only">Buscar por nombre o marca</span>
+        <input id="q" type="search" placeholder="Buscar por nombre o marca" value="${esc(f.q)}" autocomplete="off" enterkeyhint="search">
+        ${f.q ? `<button data-act="clear-q" aria-label="Borrar búsqueda">${icon("i-x")}</button>` : ""}
+      </label>
+      <div class="filters">
+        <button class="pill ${f.fav ? "on" : ""}" data-act="toggle-fav" aria-pressed="${f.fav}">${icon(f.fav ? "i-heart-fill" : "i-heart")}Favoritos</button>
+        <span class="pill-select"><select id="f-puntaje" class="${f.puntaje !== "todos" ? "on" : ""}" aria-label="Filtrar por puntuación">
+          <option value="todos" ${sel("todos", f.puntaje)}>Puntaje: todos</option>
+          <option value="9-10" ${sel("9-10", f.puntaje)}>9 a 10</option>
+          <option value="7-8" ${sel("7-8", f.puntaje)}>7 a 8</option>
+          <option value="5-6" ${sel("5-6", f.puntaje)}>5 a 6</option>
+          <option value="1-4" ${sel("1-4", f.puntaje)}>1 a 4</option>
+          <option value="sin" ${sel("sin", f.puntaje)}>Sin puntaje</option>
+        </select></span>
+        <span class="pill-select"><select id="f-marca" class="${f.marca ? "on" : ""}" aria-label="Filtrar por marca">
+          <option value="">Marca: todas</option>
+          ${marcasLista().map(([k, v]) => `<option value="${esc(k)}" ${sel(k, f.marca)}>${esc(v)}</option>`).join("")}
+        </select></span>
+        <span class="pill-select"><select id="f-tipo" class="${f.tipo ? "on" : ""}" aria-label="Filtrar por tipo">
+          <option value="">Tipo: todos</option>
+          ${TIPOS.map(t => `<option value="${esc(t)}" ${sel(t, f.tipo)}>${esc(t)}</option>`).join("")}
+        </select></span>
+        <span class="pill-select"><select id="f-orden" aria-label="Ordenar">
+          <option value="recientes" ${sel("recientes", f.orden)}>Más recientes</option>
+          <option value="antiguos" ${sel("antiguos", f.orden)}>Más antiguos</option>
+          <option value="puntaje" ${sel("puntaje", f.orden)}>Mayor puntaje</option>
+        </select></span>
+      </div>
+    </div>
+    <div class="results-info"><span>${list.length === n && !filtrosActivos() ? `Mostrando los ${n}` : `${list.length} de ${n}`}</span>
+      <button class="pill" data-act="clear-filters" ${filtrosActivos() ? "" : "disabled style=\"opacity:.55\""}>Ver todos</button></div>`;
+  const body = list.length
+    ? `<div class="gallery">${list.map((it, i) => acard(it, i)).join("")}</div>`
+    : emptyState("No encontré ninguno", "Probá con otra palabra o sacá algún filtro. Los gatitos ya buscaron debajo del sillón.", {img:"gato-buscando.png", act:"clear-filters", icon:"i-album", btnText:"Ver todos"});
+  el.innerHTML = head + body;
+  wireMascots(el);
+  const q = $("#q", el);
+  q.addEventListener("input", (e) => {
+    S.f.q = e.target.value;
+    const pos = e.target.selectionStart;
+    renderColeccion(true);
+    const nq = $("#q"); nq.focus(); try { nq.setSelectionRange(pos, pos); } catch(_){}
+  });
+  if (keepFocus) q.focus();
+  $("#f-puntaje", el).addEventListener("change", e => { S.f.puntaje = e.target.value; renderColeccion(); });
+  $("#f-marca", el).addEventListener("change", e => { S.f.marca = e.target.value; renderColeccion(); });
+  $("#f-tipo", el).addEventListener("change", e => { S.f.tipo = e.target.value; renderColeccion(); });
+  $("#f-orden", el).addEventListener("change", e => { S.f.orden = e.target.value; renderColeccion(); });
+}
+
+/* ---------- Vista: Ranking ---------- */
+function renderRanking(){
+  const el = $("#v-ranking");
+  const n = S.items.length;
+  if (!n){
+    el.innerHTML = `${titulo("Ranking", "Del más rico al menos rico")}
+      <div class="section">${emptyState("El podio está vacío", "Puntuá tus alfajores del 1 al 10 y acá se arma el ranking, con empates y todo.", {img:"gato-trofeo.png"})}</div>`;
+    wireMascots(el); return;
+  }
+  const rk = ranking();
+  const sinP = porCreado(S.items.filter(i => typeof i.puntaje !== "number"));
+  let html = titulo("Ranking", `${rk.length} ${plural(rk.length, "puntuado", "puntuados")} · ${sinP.length} sin puntaje`);
+  if (!rk.length){
+    html += `<div class="section">${emptyState("Nadie tiene puntaje todavía", "Abrí un alfajor y ponele una nota del 1 al 10 para que entre al ranking.", {act:"shortcut-sinp", icon:"i-star", btnText:"Ver los sin puntuar"})}</div>`;
+  } else {
+    const visibles = S.rankTab === "top" ? rk.filter(r => r.pos <= 10) : rk;
+    const podio = rk.filter(r => r.pos <= 3);
+    const p1 = podio.find(r => r.pos === 1), p2 = podio.find(r => r.pos === 2), p3 = podio.find(r => r.pos === 3);
+    const pcol = (r, c) => r ? `<button class="pcol ${c} pressable" style="border:0;background:none;padding:0" data-act="open-ficha" data-id="${esc(r.item.id)}">
+        <span class="pav">${fotoOrNo(r.item)}</span><span class="pname">${esc(r.item.nombre)}</span>
+        <span class="block">${r.item.puntaje}</span></button>` : `<div class="pcol ${c}"></div>`;
+    html += `<div class="section" style="margin-top:14px">
+      <div class="seg" role="tablist">
+        <button role="tab" class="${S.rankTab === "top" ? "on" : ""}" aria-selected="${S.rankTab === "top"}" data-act="rank-tab" data-tab="top">Top 10</button>
+        <button role="tab" class="${S.rankTab === "todo" ? "on" : ""}" aria-selected="${S.rankTab === "todo"}" data-act="rank-tab" data-tab="todo">Ranking completo</button>
+      </div></div>`;
+    if (S.rankTab === "top") html += `<div class="podium" aria-hidden="true">${pcol(p2, "c2")}${pcol(p1, "c1")}${pcol(p3, "c3")}</div>`;
+    else html += `<div style="height:14px"></div>`;
+    let lastPos = null;
+    html += visibles.map(r => {
+      const tie = r.empate > 1;
+      const first = r.pos !== lastPos; lastPos = r.pos;
+      const tag = tie ? `<span class="tie-tag">Empate · ${r.empate} comparten el puesto ${r.pos}</span>` : "";
+      return `<button class="row rank-row pressable p${r.pos} ${tie ? "tie" : ""}" data-act="open-ficha" data-id="${esc(r.item.id)}" ${tie && !first ? 'style="margin-top:-4px"' : ""}>
+        <span class="pos" aria-label="Puesto ${r.pos}">${r.pos}${tie ? "=" : ""}</span>
+        <span class="av">${fotoOrNo(r.item)}</span>
+        <span class="tx"><b>${esc(r.item.nombre)}</b><span>${esc(r.item.marca || "Sin marca")}</span>${tag}</span>
+        <span class="score-big">${r.item.puntaje}<small>/10</small></span>
+      </button>`;
+    }).join("");
+    if (S.rankTab === "top" && rk.length > visibles.length) html += `<button class="btn small" style="margin:4px auto 0" data-act="rank-tab" data-tab="todo">Ver los ${rk.length} del ranking</button>`;
+    if (S.rankTab === "top" && visibles.length > 10) html += `<p class="muted-note">El top tiene ${visibles.length} porque hay empates en los últimos puestos.</p>`;
+  }
+  html += `<div class="section"><div class="section-head"><h3>Sin puntaje</h3></div>
+    ${sinP.length ? sinP.map(i => row(i, esc(i.marca || "Sin marca"), `<span class="score none">Puntuar</span>`)).join("")
+      : `<p class="muted-note">Todos tus alfajores tienen puntaje. ¡Impecable!</p>`}</div>`;
+  el.innerHTML = html;
+  wireMascots(el);
+}
+
+/* ---------- Vista: Datos ---------- */
+function buckets(){
+  const fechas = S.items.map(i => new Date(i.creado)).filter(d => !isNaN(d)).sort((a,b) => a-b);
+  if (!fechas.length) return [];
+  const first = new Date(fechas[0].getFullYear(), fechas[0].getMonth(), fechas[0].getDate());
+  const lastD = fechas[fechas.length-1];
+  const last = new Date(lastD.getFullYear(), lastD.getMonth(), lastD.getDate());
+  const spanDays = Math.round((last - first) / 864e5);
+  const mes = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  let out = [];
+  if (spanDays <= 10){
+    for (let d = new Date(first); d <= last; d.setDate(d.getDate() + 1)){
+      const end = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+      out.push({label:`${d.getDate()}/${d.getMonth()+1}`, end});
+    }
+  } else if (spanDays <= 75){
+    const start = new Date(first); start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+    for (let d = new Date(start); d <= last; d.setDate(d.getDate() + 7)){
+      const end = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7);
+      out.push({label:`${d.getDate()}/${d.getMonth()+1}`, end});
+    }
+  } else {
+    for (let d = new Date(first.getFullYear(), first.getMonth(), 1); d <= last; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)){
+      out.push({label:`${mes[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`, end:new Date(d.getFullYear(), d.getMonth() + 1, 1)});
+    }
+    if (out.length > 12) out = out.slice(-12);
+  }
+  out.forEach(b => { b.total = fechas.filter(f => f < b.end).length; });
+  return out;
+}
+function barChart(data, opts={}){
+  // data: [{label, value}]
+  const W = 320, H = 190, padB = 26, padT = 26, gap = data.length > 12 ? 4 : 8;
+  const max = Math.max(1, ...data.map(d => d.value));
+  const bw = Math.max(6, (W - gap * (data.length + 1)) / data.length);
+  const hiIdx = opts.highlight === "last" ? data.length - 1 : data.reduce((m, d, i) => d.value > data[m].value ? i : m, 0);
+  const showNums = data.length <= 14;
+  const showLab = (i) => data.length <= 10 || i % Math.ceil(data.length / 8) === 0 || i === data.length - 1;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.aria || "Gráfico")}">`;
+  data.forEach((d, i) => {
+    const h = d.value ? Math.max(4, (d.value / max) * (H - padB - padT)) : 0;
+    const x = gap + i * (bw + gap), y = H - padB - h;
+    const fill = i === hiIdx && d.value ? "#EE7426" : (opts.fill || "#DD9A48");
+    if (h) s += `<rect class="bar" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${fill}"/>`;
+    else s += `<line x1="${x.toFixed(1)}" x2="${(x+bw).toFixed(1)}" y1="${H-padB}" y2="${H-padB}" stroke="#221E1B" stroke-width="2" stroke-dasharray="3 3"/>`;
+    if (showNums && d.value) s += `<text class="num" x="${(x + bw/2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" ${i === hiIdx ? 'fill="#EE7426"' : ""}>${d.value}</text>`;
+    if (i === hiIdx && d.value){
+      const cx = x + bw/2, cy = y - 18;
+      s += `<g stroke="#DD9A48" stroke-width="2.6" stroke-linecap="round" filter="url(#crayon)"><path d="M${cx-14} ${cy-4} l-6 -5"/><path d="M${cx+14} ${cy-4} l6 -5"/><path d="M${cx} ${cy-10} l0 -7"/></g>`;
+    }
+    if (showLab(i)) s += `<text class="lab" x="${(x + bw/2).toFixed(1)}" y="${H - 8}" text-anchor="middle">${esc(d.label)}</text>`;
+  });
+  s += `<line x1="0" x2="${W}" y1="${H-padB}" y2="${H-padB}" stroke="#221E1B" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+  return s;
+}
+function renderDatos(){
+  const el = $("#v-datos");
+  const n = S.items.length;
+  if (!n){
+    el.innerHTML = `${titulo("Datos", "Tus números alfajoreros")}
+      <div class="section">${emptyState("Sin datos por ahora", "Cuando cargues tus primeros alfajores, acá vas a ver promedios, marcas favoritas y cómo crece tu colección.", {img:"gato-lentes.png"})}</div>`;
+    wireMascots(el); return;
+  }
+  const p = puntuados(), pr = promedio(), best = mejores(), mt = marcasTop();
+  const gust = S.items.filter(i => i.gusto === true).length;
+  const noG = S.items.filter(i => i.gusto === false).length;
+  const rec = S.items.filter(i => i.recompra === true).length;
+  const noR = S.items.filter(i => i.recompra === false).length;
+  const b = buckets();
+  const dist = [1,2,3,4,5,6,7,8,9,10].map(v => ({label:String(v), value:p.filter(i => i.puntaje === v).length}));
+  const pctTxt = (a, tot) => tot ? ` (${Math.round(a / tot * 100)}%)` : "";
+  el.innerHTML = `${titulo("Datos", "Tus números alfajoreros")}
+    <div class="section stat-row" style="margin-top:14px">
+      <div class="stat hi"><b>${n}</b><span>${plural(n, "alfajor", "alfajores")}</span></div>
+      <div class="stat ${pr == null ? "na" : ""}"><b>${pr != null ? num1(pr) : "Sin datos"}</b><span>promedio</span></div>
+      <div class="stat"><b>${p.length}</b><span>${plural(p.length, "puntuado", "puntuados")}</span></div>
+    </div>
+    ${pr == null ? `<p class="muted-note">El promedio sale solo de los alfajores con puntaje. Puntuá alguno para verlo.</p>` : ""}
+    <div class="section grid2">
+      <div class="mini"><span class="k">${icon("i-smile")}Me gustaron</span>
+        ${gust || noG ? `<span class="v">${gust}${pctTxt(gust, n)}</span><span class="d">${noG} no · ${n - gust - noG} sin responder</span>` : `<span class="v na">Todavía no respondiste "¿me gustó?" en ninguno</span>`}</div>
+      <div class="mini"><span class="k">${icon("i-bag")}Volvería a comprar</span>
+        ${rec || noR ? `<span class="v">${rec}${pctTxt(rec, n)}</span><span class="d">${noR} no · ${n - rec - noR} sin responder</span>` : `<span class="v na">Todavía no respondiste en ninguno</span>`}</div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>Marca más repetida</h3></div>
+      ${mt ? `<div class="card peach"><div class="score-big">${esc(mt.marcas.join(" · "))}</div><p class="muted-note" style="margin-top:6px">${mt.marcas.length > 1 ? `Empatan con ${mt.n} ${plural(mt.n, "alfajor", "alfajores")} cada una.` : `${mt.n} ${plural(mt.n, "alfajor", "alfajores")} en tu colección.`}</p></div>`
+        : `<div class="card"><p class="muted-note" style="margin:0">Ningún alfajor tiene marca cargada. Sumala al editar y aparece acá.</p></div>`}
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>${best && best.items.length > 1 ? "Mejores puntuados (empate)" : "Mejor puntuado"}</h3></div>
+      ${best ? best.items.map(i => row(i, `${esc(i.marca || "Sin marca")}`, `<span class="score-big">${i.puntaje}<small>/10</small></span>`)).join("")
+        : `<div class="card"><p class="muted-note" style="margin:0">Cuando puntúes alguno, el campeón aparece acá.</p></div>`}
+    </div>
+    <div class="section with-deco">
+      ${decoImg("gato-lentes.png", "", "deco-float", "right:2px;top:-40px;width:76px")}
+      <div class="section-head"><h3>Evolución de la colección</h3></div>
+      <div class="card chart">${b.length ? barChart(b.map(x => ({label:x.label, value:x.total})), {highlight:"last", aria:"Total acumulado de alfajores en el tiempo"}) : ""}
+        <p class="muted-note">Total acumulado según la fecha en que los sumaste al álbum.${b.length === 1 ? " Con el tiempo se va a ir llenando de barritas." : ""}</p></div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>Cómo puntúo</h3></div>
+      <div class="card chart">${p.length ? barChart(dist, {aria:"Cantidad de alfajores por puntaje"}) + `<p class="muted-note">Cuántos alfajores tienen cada puntaje.</p>` : `<p class="muted-note" style="margin:0">Todavía no hay puntajes para graficar.</p>`}</div>
+    </div>
+    <div class="section" style="text-align:center">${decoImg("mate.png", "", "deco-inline")}</div>`;
+  wireMascots(el);
+}
+
+/* ---------- Navegación ---------- */
+const VISTAS = ["inicio","coleccion","ranking","datos"];
+function render(){
+  renderInicio(); renderColeccion(); renderRanking(); renderDatos();
+}
+function setView(v, opts={}){
+  if (!VISTAS.includes(v)) v = "inicio";
+  S.view = v;
+  VISTAS.forEach(x => { const s = $("#v-" + x); const on = x === v; s.hidden = !on; if (on){ s.style.animation = "none"; void s.offsetWidth; s.style.animation = ""; } });
+  $$(".nav [data-act=nav]").forEach(b => { const on = b.dataset.view === v; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  try { history.replaceState(history.state, "", "#" + v); } catch(_){}
+  if (!opts.keepScroll) window.scrollTo({top:0, behavior:"auto"});
+}
+
+/* ---------- Hoja inferior ---------- */
+let sheetPushed = false, ignorePop = false, sheetKind = null, closeTimer = null;
+function openSheet(html, kind){
+  const sh = $("#sheet"), ov = $("#overlay");
+  clearTimeout(closeTimer);
+  sh.innerHTML = html; sheetKind = kind;
+  sh.hidden = false; ov.hidden = false;
+  document.body.classList.add("lock");
+  requestAnimationFrame(() => { sh.classList.add("show"); ov.classList.add("show"); });
+  sh.scrollTop = 0;
+  if (!sheetPushed && !ignorePop){ try { history.pushState({sheet:true}, "", location.hash || "#" + S.view); sheetPushed = true; } catch(_){} }
+  wireMascots(sh);
+  setTimeout(() => { const f = sh.querySelector("[autofocus]"); if (f && window.matchMedia && window.matchMedia("(pointer:fine)").matches) f.focus(); }, 320);
+}
+function closeSheet(fromPop){
+  const sh = $("#sheet"), ov = $("#overlay");
+  if (sh.hidden) return;
+  sh.classList.remove("show"); ov.classList.remove("show");
+  document.body.classList.remove("lock");
+  sheetKind = null;
+  closeTimer = setTimeout(() => { if (!sh.classList.contains("show")){ sh.hidden = true; ov.hidden = true; sh.innerHTML = ""; } }, 300);
+  if (!fromPop && sheetPushed){ sheetPushed = false; ignorePop = true; try { history.back(); } catch(_){ ignorePop = false; } }
+  else if (fromPop) sheetPushed = false;
+}
+window.addEventListener("popstate", () => {
+  if (ignorePop){ ignorePop = false; if (!$("#sheet").hidden && !sheetPushed){ try { history.pushState({sheet:true}, "", location.hash || "#" + S.view); sheetPushed = true; } catch(_){} } return; }
+  if (dialogOpen){ cerrarDialogo(false); if (!$("#sheet").hidden){ try { history.pushState({sheet:true}, "", location.hash); sheetPushed = true; } catch(_){} } return; }
+  if (!$("#sheet").hidden) closeSheet(true);
+  else { const v = (location.hash || "").slice(1); if (VISTAS.includes(v) && v !== S.view) setView(v); }
+});
+function sheetHead(t){ return `<div class="sheet-head"><h2 id="sheet-title">${t}</h2><button class="icon-btn" data-act="close-sheet" aria-label="Cerrar">${icon("i-x")}</button></div>`; }
+
+/* ---------- Diálogo propio (sin alert ni confirm) ---------- */
+let dialogOpen = null;
+function dialogo({titulo, texto, botones, doodleId="d-cat", top="", clase=""}){
+  return new Promise(resolve => {
+    const root = $("#dialog-root");
+    root.innerHTML = `<div class="dialog-wrap" data-dlg-bg><div class="dialog ${clase}" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-p">
+      ${top || `<svg class="dlg-doodle" viewBox="0 0 32 32" aria-hidden="true"><use href="#${doodleId}"/></svg>`}
+      <h3 id="dlg-t">${titulo}</h3><div id="dlg-p" class="dlg-p">${texto}</div>
+      <div class="stack">${botones.map((b, i) => `<button class="btn ${b.cls || ""}" data-dlg="${i}">${b.texto}</button>`).join("")}</div>
+    </div></div>`;
+    dialogOpen = {resolve, botones};
+    const first = root.querySelector("[data-dlg]"); if (first) first.focus();
+  });
+}
+function cerrarDialogo(valor){
+  if (!dialogOpen) return;
+  const r = dialogOpen.resolve; dialogOpen = null;
+  $("#dialog-root").innerHTML = ""; r(valor);
+}
+function confirmar(titulo, texto, ok="Sí", cls="primary", doodleId){
+  return dialogo({titulo, texto, doodleId, botones:[{texto:ok, cls, valor:true}, {texto:"Cancelar", valor:false}]});
+}
+document.addEventListener("click", (e) => {
+  if (!dialogOpen) return;
+  const b = e.target.closest("[data-dlg]");
+  if (b){ const v = dialogOpen.botones[+b.dataset.dlg].valor; cerrarDialogo(v); e.stopPropagation(); return; }
+  if (e.target.matches("[data-dlg-bg]")) cerrarDialogo(false);
+}, true);
+
+/* ---------- Aviso ---------- */
+let toastT = null;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+/* ---------- Ficha ---------- */
+function openFicha(id){
+  const it = byId(id); if (!it) return;
+  const fact = (k, v) => `<div class="fact"><span>${k}</span>${v ? `<b>${esc(v)}</b>` : `<b class="na">Sin dato</b>`}</div>`;
+  openSheet(`${sheetHead("Ficha")}
+    <div class="ficha-photo">${fotoOrNo(it)}</div>
+    <div class="ficha-title">
+      <div><h3>${esc(it.nombre)}</h3><p>${esc(it.marca || "Sin marca")}${it.favorito ? " · favorito" : ""}</p></div>
+      <div class="score-big">${typeof it.puntaje === "number" ? `${it.puntaje}<small>/10</small>` : `<small>Sin puntaje</small>`}</div>
+    </div>
+    <div class="facts">
+      ${fact("Lo probé", fechaFmt(it.fecha))}
+      ${fact("Precio", precioFmt(it.precio))}
+      ${fact("Tipo", it.tipo)}
+      ${fact("Favorito", it.favorito ? "Sí" : "No")}
+      ${fact("¿Me gustó?", siNo(it.gusto))}
+      ${fact("¿Lo volvería a comprar?", siNo(it.recompra))}
+    </div>
+    ${it.resena ? `<div class="textblock"><span>Reseña</span><p>${esc(it.resena)}</p></div>` : ""}
+    ${it.obs ? `<div class="textblock"><span>Observaciones</span><p>${esc(it.obs)}</p></div>` : ""}
+    <p class="muted-note" style="margin-top:12px">Agregado el ${esc(new Date(it.creado).toLocaleDateString("es-AR"))}</p>
+    <div class="btn-row" style="margin-top:14px">
+      <button class="btn primary" data-act="edit" data-id="${esc(it.id)}">${icon("i-edit")}Editar</button>
+      <button class="btn danger" data-act="delete" data-id="${esc(it.id)}">${icon("i-trash")}Eliminar</button>
+    </div>`, "ficha");
+}
+
+/* ---------- Formulario: agregar / editar ---------- */
+let F = null; // estado del formulario
+function triBtns(name, val){
+  const o = [["si","Sí"],["no","No"],["","Sin responder"]];
+  const cur = val === true ? "si" : val === false ? "no" : "";
+  return `<div class="pills" role="radiogroup">${o.map(([v, t]) => `<button type="button" class="pill dark ${cur === v ? "on" : ""}" role="radio" aria-checked="${cur === v}" data-tri="${name}" data-v="${v}">${t}</button>`).join("")}</div>`;
+}
+function openForm(id){
+  const it = id ? byId(id) : null;
+  F = {id: it ? it.id : null, foto: it ? it.foto : null, fotoURL: null, puntaje: it ? it.puntaje : null, tipo: it ? (it.tipo || "") : "", gusto: it ? it.gusto : null, recompra: it ? it.recompra : null, procesando:false};
+  const v = (k) => it && it[k] != null ? esc(it[k]) : "";
+  openSheet(`${sheetHead(it ? "Editar alfajor" : "Nuevo alfajor")}
+    <form class="form" id="form" novalidate autocomplete="off">
+      <div class="photo-pick" id="photo-pick">
+        <div id="photo-view"></div>
+        <input type="file" id="foto" accept="image/*" aria-label="Foto del envoltorio">
+      </div>
+      <div class="photo-actions" id="photo-actions"></div>
+
+      <label class="lab" for="nombre">Nombre <small>(obligatorio)</small></label>
+      <input class="field" id="nombre" maxlength="80" value="${v("nombre")}" placeholder="Ej.: Triple de dulce de leche" autofocus>
+      <p class="err-msg" id="nombre-err" hidden>Poné el nombre del alfajor para guardarlo.</p>
+
+      <label class="lab" for="marca">Marca</label>
+      <input class="field" id="marca" maxlength="60" value="${v("marca")}" placeholder="Ej.: La del kiosco de la esquina" list="marcas-dl">
+      <datalist id="marcas-dl">${marcasLista().map(([, m]) => `<option value="${esc(m)}">`).join("")}</datalist>
+
+      <div class="two">
+        <div><label class="lab" for="fecha">Lo probé el</label><input class="field" id="fecha" type="date" value="${v("fecha")}" max="${hoyISO()}"></div>
+        <div><label class="lab" for="precio">Precio</label><input class="field" id="precio" inputmode="decimal" placeholder="$ 0" value="${it && it.precio != null ? esc(String(it.precio).replace(".", ",")) : ""}"></div>
+      </div>
+      <p class="err-msg" id="precio-err" hidden>El precio tiene que ser un número, por ejemplo 1500 o 1.250,50.</p>
+      <div class="pills" style="margin-top:8px"><button type="button" class="pill" data-act="fecha-hoy">Hoy</button><button type="button" class="pill" data-act="fecha-borrar">Sin fecha</button></div>
+
+      <label class="lab">Puntuación <small>(del 1 al 10)</small></label>
+      <div class="scores" id="scores">${[1,2,3,4,5,6,7,8,9,10].map(n => `<button type="button" data-score="${n}" aria-pressed="false">${n}</button>`).join("")}</div>
+      <div class="pills" style="margin-top:10px"><button type="button" class="pill dark" data-score="none" id="score-none">Sin puntaje</button></div>
+
+      <label class="lab">Tipo</label>
+      <div class="pills" id="tipos">${TIPOS.map(t => `<button type="button" class="pill" data-tipo-pick="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+
+      <label class="lab">¿Me gustó?</label>
+      <div id="tri-gusto">${triBtns("gusto", F.gusto)}</div>
+      <label class="lab">¿Lo volvería a comprar?</label>
+      <div id="tri-recompra">${triBtns("recompra", F.recompra)}</div>
+
+      <label class="fav-toggle"><span>${icon("i-heart")} Favorito</span><span class="switch"><input type="checkbox" id="favorito" ${it && it.favorito ? "checked" : ""} aria-label="Marcar como favorito"><i></i></span></label>
+
+      <label class="lab" for="resena">Reseña</label>
+      <textarea class="field" id="resena" maxlength="2000" placeholder="¿Qué tal estaba? ¿Mucho dulce, galletita húmeda, buen baño?">${v("resena")}</textarea>
+      <label class="lab" for="obs">Observaciones</label>
+      <textarea class="field" id="obs" maxlength="2000" placeholder="Dónde lo compraste, con quién, si era edición especial…">${v("obs")}</textarea>
+
+      <div class="form-actions"><button type="submit" class="btn primary" id="guardar">${icon("i-download")}${it ? "Guardar cambios" : "Guardar alfajor"}</button></div>
+    </form>`, "form");
+  pintarFoto(); pintarScore(); pintarTipo();
+  const form = $("#form");
+  form.addEventListener("submit", guardarForm);
+  $("#foto").addEventListener("change", onFoto);
+  $("#nombre").addEventListener("input", () => { $("#nombre").classList.remove("err"); $("#nombre-err").hidden = true; });
+  $("#precio").addEventListener("input", () => { $("#precio").classList.remove("err"); $("#precio-err").hidden = true; });
+  form.addEventListener("click", (e) => {
+    const s = e.target.closest("[data-score]");
+    if (s){ const v = s.dataset.score; F.puntaje = v === "none" ? null : (F.puntaje === +v ? null : +v); pintarScore(); return; }
+    const t = e.target.closest("[data-tipo-pick]");
+    if (t){ F.tipo = F.tipo === t.dataset.tipoPick ? "" : t.dataset.tipoPick; pintarTipo(); return; }
+    const tr = e.target.closest("[data-tri]");
+    if (tr){ const k = tr.dataset.tri, v = tr.dataset.v; F[k] = v === "si" ? true : v === "no" ? false : null; $("#tri-" + k).innerHTML = triBtns(k, F[k]); return; }
+  });
+}
+function pintarFoto(){
+  if (F.fotoURL){ URL.revokeObjectURL(F.fotoURL); F.fotoURL = null; }
+  const view = $("#photo-view"), act = $("#photo-actions");
+  if (F.procesando){ view.innerHTML = `<div class="ph-msg">${doodle("d-cat")}Achicando la foto…</div>`; act.innerHTML = ""; return; }
+  if (F.foto){
+    F.fotoURL = URL.createObjectURL(F.foto);
+    view.innerHTML = `<img src="${F.fotoURL}" alt="Vista previa del envoltorio">`;
+    act.innerHTML = `<button type="button" class="pill" data-act="foto-cambiar">${icon("i-camera")}Cambiar foto</button><button type="button" class="pill" data-act="foto-quitar">${icon("i-trash")}Quitar foto</button>`;
+  } else {
+    view.innerHTML = `<div class="ph-msg">${icon("i-camera")}<span>Agregar foto del envoltorio</span><small style="font-weight:700;color:var(--ink-2)">Opcional · se achica sola para ocupar poco</small></div>`;
+    act.innerHTML = "";
+  }
+}
+function pintarScore(){
+  $$("#scores [data-score]").forEach(b => { const n = +b.dataset.score; const on = F.puntaje === n; b.classList.toggle("on", on); b.classList.toggle("lo", F.puntaje != null && n < F.puntaje); b.setAttribute("aria-pressed", on); });
+  $("#score-none").classList.toggle("on", F.puntaje == null);
+}
+function pintarTipo(){ $$("#tipos [data-tipo-pick]").forEach(b => b.classList.toggle("on", b.dataset.tipoPick === F.tipo)); }
+async function onFoto(e){
+  const file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  F.procesando = true; pintarFoto();
+  try { F.foto = await comprimir(file, 1000, "image/jpeg", 0.8); }
+  catch(err){ toast("No pude leer esa imagen. Probá con otra foto (JPG o PNG)."); }
+  F.procesando = false; if ($("#photo-view")) pintarFoto();
+}
+function cargarImagen(file){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { resolve({img, url}); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("imagen")); };
+    img.src = url;
+  });
+}
+async function comprimir(file, maxLado, tipo, calidad){
+  const {img, url} = await cargarImagen(file);
+  try {
+    let w = img.naturalWidth, h = img.naturalHeight;
+    if (!w || !h) throw new Error("imagen");
+    const k = Math.min(1, maxLado / Math.max(w, h));
+    w = Math.round(w * k); h = Math.round(h * k);
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const ctx = c.getContext("2d");
+    if (tipo === "image/jpeg"){ ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h); }
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, 0, 0, w, h);
+    const blob = await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("canvas")), tipo, calidad));
+    return blob;
+  } finally { URL.revokeObjectURL(url); }
+}
+async function guardarForm(e){
+  e.preventDefault();
+  if (F.procesando){ toast("Esperá un segundito, estoy achicando la foto."); return; }
+  const nombre = $("#nombre").value.trim();
+  if (!nombre){ $("#nombre").classList.add("err"); $("#nombre-err").hidden = false; $("#nombre").focus(); return; }
+  const precio = parsePrecio($("#precio").value);
+  if (Number.isNaN(precio)){ $("#precio").classList.add("err"); $("#precio-err").hidden = false; $("#precio").focus(); return; }
+  const prev = F.id ? byId(F.id) : null;
+  const ahora = new Date().toISOString();
+  const item = {
+    id: F.id || uid(),
+    nombre,
+    marca: $("#marca").value.trim(),
+    fecha: $("#fecha").value || "",
+    precio,
+    puntaje: F.puntaje,
+    tipo: F.tipo,
+    gusto: F.gusto,
+    recompra: F.recompra,
+    resena: $("#resena").value.trim(),
+    obs: $("#obs").value.trim(),
+    favorito: $("#favorito").checked,
+    foto: F.foto || null,
+    creado: prev ? prev.creado : ahora,
+    actualizado: ahora
+  };
+  const btn = $("#guardar"); btn.disabled = true;
+  try {
+    await DB.put(item);
+    const idx = S.items.findIndex(i => i.id === item.id);
+    if (idx >= 0) S.items[idx] = item; else S.items.push(item);
+    if (!item.foto) soltarFoto(item.id);
+    render();
+    if (F.fotoURL) URL.revokeObjectURL(F.fotoURL);
+    F = null;
+    if (prev){ openFicha(item.id); toast("Cambios guardados"); }
+    else { closeSheet(); toast(`¡${item.nombre} ya está en el álbum!`); }
+    evaluarLogros();
+  } catch(err){
+    btn.disabled = false;
+    toast(err && err.name === "QuotaExceededError" ? "No queda espacio en el navegador. Exportá un respaldo y borrá fotos viejas." : "No pude guardar. Probá de nuevo.");
+  }
+}
+async function eliminar(id){
+  const it = byId(id); if (!it) return;
+  const ok = await confirmar("¿Eliminar este alfajor?", `Se va a borrar <b>${esc(it.nombre)}</b> con su foto y su reseña. No se puede deshacer.`, "Sí, eliminar", "danger", "d-alfajor");
+  if (!ok) return;
+  try {
+    await DB.del(id);
+    S.items = S.items.filter(i => i.id !== id);
+    soltarFoto(id);
+    closeSheet(); render();
+    toast("Alfajor eliminado");
+  } catch(err){ toast("No pude eliminarlo. Probá de nuevo."); }
+}
+
+/* ---------- Ajustes, gatito y respaldo ---------- */
+function openAjustes(){
+  const c = COLORES_GATO.map(col => `<button class="swatch ${S.gato.color === col.id ? "on" : ""}" style="background:${col.hex}" data-act="gato-color" data-c="${col.id}" aria-label="${esc(col.nombre)}" aria-pressed="${S.gato.color === col.id}"></button>`).join("");
+  const a = ACCESORIOS.map(x => `<button class="pill ${S.gato.accesorio === x.id ? "on" : ""}" data-act="gato-acc" data-a="${x.id}" aria-pressed="${S.gato.accesorio === x.id}">${x.sym ? `<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#${x.sym}"/></svg>` : ""}${esc(x.nombre)}</button>`).join("");
+  openSheet(`${sheetHead("Respaldo y ajustes")}
+    <div class="card set-card">
+      <h3>Mi gatito</h3>
+      <div class="gato-preview" id="gato-preview">${mascotRing()}<div><b style="font-family:var(--f-title);font-weight:400;font-size:22px">${esc(nombreGato())}</b><p style="margin:2px 0 0">Aparece en el inicio y te habla desde el globito.</p></div></div>
+      <label class="lab" for="gato-nombre" style="display:block;font-weight:900;margin:6px 2px 7px">Nombre</label>
+      <input class="field" id="gato-nombre" maxlength="30" placeholder="Ej.: Pato" value="${esc(S.gato.nombre)}">
+      <label style="display:block;font-weight:900;margin:14px 2px 8px">Color del marco</label>
+      <div class="swatches">${c}</div>
+      <label style="display:block;font-weight:900;margin:14px 2px 8px">Accesorio</label>
+      <div class="pills acc-opts">${a}</div>
+      <label style="display:block;font-weight:900;margin:14px 2px 8px">Imagen</label>
+      <div class="pills">
+        <span class="pill file-btn">${icon("i-camera")}${S.mascotaBlob ? "Cambiar imagen" : "Subir imagen"}<input type="file" id="mascota-file" accept="image/*" aria-label="Subir imagen de la mascota"></span>
+        ${S.mascotaBlob ? `<button class="pill" data-act="mascota-restaurar">${icon("i-x")}Volver a la original</button>` : ""}
+      </div>
+      <p style="margin:10px 0 0;font-size:13px">${S.mascotaBlob ? "Estás usando una imagen subida desde Ajustes." : "Se usa img/mascota.png de la carpeta de la app."}</p>
+    </div>
+
+    <div class="card set-card">
+      <h3>Respaldo</h3>
+      <p>Guardá una copia de toda tu colección, con fotos incluidas, o traela de vuelta.</p>
+      <div class="stack">
+        <button class="btn primary" data-act="export-json">${icon("i-download")}Exportar respaldo (.json)</button>
+        <span class="btn file-btn">${icon("i-upload")}Importar respaldo (.json)<input type="file" id="import-file" accept=".json,application/json" aria-label="Importar respaldo"></span>
+        <button class="btn" data-act="export-csv">${icon("i-table")}Exportar resumen (.csv)</button>
+      </div>
+    </div>
+
+    <div class="card set-card peach">
+      <div class="note"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#d-cat"/></svg>
+      <div>Tus datos viven solo en este navegador y en esta dirección web. Si abrís la app desde otro link, otro navegador u otro celu, empieza vacía. Antes de cambiar de link o de borrar datos del navegador, exportá el respaldo.</div></div>
+    </div>
+    <p class="muted-note" style="text-align:center;margin-top:16px">Alfajorcitos · ${S.items.length} ${plural(S.items.length, "alfajor guardado", "alfajores guardados")}</p>`, "ajustes");
+  $("#gato-nombre").addEventListener("input", async (e) => {
+    S.gato.nombre = e.target.value.slice(0, 30);
+    await DB.setSet("gato", {...S.gato});
+    const b = $("#gato-preview b"); if (b) b.textContent = nombreGato();
+    renderInicio();
+  });
+  $("#gato-nombre").addEventListener("change", () => evaluarLogros());
+  $("#mascota-file").addEventListener("change", onMascotaFile);
+  $("#import-file").addEventListener("change", onImport);
+}
+function refrescarAjustesGato(){
+  if (sheetKind !== "ajustes") return;
+  const y = $("#sheet").scrollTop;
+  openAjustes(); $("#sheet").scrollTop = y;
+}
+async function onMascotaFile(e){
+  const file = e.target.files && e.target.files[0]; e.target.value = "";
+  if (!file) return;
+  try {
+    const blob = await comprimir(file, 600, "image/png");
+    await DB.setSet("mascota", blob);
+    setMascota(blob);
+    renderInicio(); refrescarAjustesGato();
+    toast("¡Mascota actualizada!");
+  } catch(err){ toast("No pude usar esa imagen. Probá con un PNG o JPG."); }
+}
+function setMascota(blob){
+  if (S.mascotaURL) URL.revokeObjectURL(S.mascotaURL);
+  S.mascotaBlob = blob || null;
+  S.mascotaURL = blob ? URL.createObjectURL(blob) : null;
+}
+async function restaurarMascota(){
+  await DB.delSet("mascota"); setMascota(null);
+  renderInicio(); refrescarAjustesGato(); toast("Volviste a la mascota original");
+}
+
+function blobADataURL(blob){
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(fr.result);
+    fr.onerror = () => reject(fr.error);
+    fr.readAsDataURL(blob);
+  });
+}
+function dataURLABlob(d){
+  const m = /^data:(image\/[a-z0-9.+-]+);base64,([a-z0-9+/=\s]+)$/i.exec(d || "");
+  if (!m) return null;
+  const bin = atob(m[2].replace(/\s/g, ""));
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], {type:m[1]});
+}
+function descargar(nombre, contenido, tipo){
+  const blob = contenido instanceof Blob ? contenido : new Blob([contenido], {type:tipo});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = nombre; a.rel = "noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+async function exportarJSON(){
+  const primerRespaldo = !S.logros["a-salvo"];
+  if (primerRespaldo) S.logros["a-salvo"] = new Date().toISOString();
+  try {
+    const alfajores = [];
+    for (const it of S.items){
+      const {foto, ...resto} = it;
+      alfajores.push({...resto, foto: foto ? await blobADataURL(foto) : null});
+    }
+    const data = {
+      app:"Alfajorcitos", formato:1, exportado:new Date().toISOString(),
+      gato:{...S.gato},
+      logros:{...S.logros},
+      mascota: S.mascotaBlob ? await blobADataURL(S.mascotaBlob) : null,
+      alfajores
+    };
+    descargar("alfajorcitos-respaldo.json", JSON.stringify(data, null, 1), "application/json");
+    toast(`Respaldo listo: ${alfajores.length} ${plural(alfajores.length, "alfajor", "alfajores")}`);
+    if (primerRespaldo){
+      try { await DB.setSet("logros", {...S.logros}); } catch(_){}
+      renderInicio(); celebrar(LOGROS.filter(l => l.id === "a-salvo"));
+    }
+  } catch(err){
+    if (primerRespaldo) delete S.logros["a-salvo"];
+    toast("No pude armar el respaldo. Probá de nuevo.");
+  }
+}
+function csvCampo(v){
+  const s = v == null ? "" : String(v);
+  return /[;"\n\r,]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+function exportarCSV(){
+  const cab = ["Nombre","Marca","Fecha en que lo probé","Precio","Puntuación","Tipo","Me gustó","Lo volvería a comprar","Favorito","Reseña","Observaciones","Agregado"];
+  const filas = porCreado(S.items).reverse().map(i => [
+    i.nombre, i.marca, fechaFmt(i.fecha), i.precio != null ? String(i.precio).replace(".", ",") : "",
+    i.puntaje ?? "", i.tipo, siNo(i.gusto), siNo(i.recompra), i.favorito ? "Sí" : "No",
+    i.resena, i.obs, new Date(i.creado).toLocaleDateString("es-AR")
+  ]);
+  const txt = "\uFEFF" + [cab, ...filas].map(f => f.map(csvCampo).join(";")).join("\r\n");
+  descargar("alfajorcitos-resumen.csv", txt, "text/csv;charset=utf-8");
+  toast("Resumen .csv exportado");
+}
+function triVal(v){ return v === true || v === false ? v : null; }
+function limpiarItem(raw){
+  if (!raw || typeof raw !== "object") return null;
+  const nombre = typeof raw.nombre === "string" ? raw.nombre.trim().slice(0, 80) : "";
+  if (!nombre) return null;
+  const str = (v, max=2000) => typeof v === "string" ? v.trim().slice(0, max) : "";
+  let puntaje = raw.puntaje;
+  puntaje = (typeof puntaje === "number" && Number.isInteger(puntaje) && puntaje >= 1 && puntaje <= 10) ? puntaje : null;
+  let precio = raw.precio;
+  precio = (typeof precio === "number" && isFinite(precio) && precio >= 0) ? precio : null;
+  const fecha = typeof raw.fecha === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.fecha) ? raw.fecha : "";
+  const creadoD = new Date(raw.creado);
+  const creado = !isNaN(creadoD) ? creadoD.toISOString() : new Date().toISOString();
+  return {
+    id: typeof raw.id === "string" && raw.id.length <= 80 && raw.id ? raw.id : uid(),
+    nombre, marca: str(raw.marca, 60), fecha, precio, puntaje,
+    tipo: TIPOS.includes(raw.tipo) ? raw.tipo : "",
+    gusto: triVal(raw.gusto), recompra: triVal(raw.recompra),
+    resena: str(raw.resena), obs: str(raw.obs), favorito: raw.favorito === true,
+    foto: typeof raw.foto === "string" ? dataURLABlob(raw.foto) : null,
+    creado, actualizado: new Date().toISOString()
+  };
+}
+async function onImport(e){
+  const file = e.target.files && e.target.files[0]; e.target.value = "";
+  if (!file) return;
+  let data;
+  try { data = JSON.parse(await file.text()); }
+  catch(err){ await dialogo({titulo:"Ese archivo no sirve", texto:"No es un respaldo de Alfajorcitos válido (no se pudo leer como JSON).", botones:[{texto:"Entendido", cls:"primary", valor:false}]}); return; }
+  const lista = data && Array.isArray(data.alfajores) ? data.alfajores : null;
+  if (!lista || (data.app && data.app !== "Alfajorcitos")){
+    await dialogo({titulo:"Ese archivo no sirve", texto:"No encontré alfajores adentro. Elegí un archivo exportado desde Alfajorcitos (alfajorcitos-respaldo.json).", botones:[{texto:"Entendido", cls:"primary", valor:false}]});
+    return;
+  }
+  const items = lista.map(limpiarItem).filter(Boolean);
+  const malos = lista.length - items.length;
+  if (!items.length){
+    await dialogo({titulo:"No hay nada para importar", texto: lista.length ? "Ningún alfajor del archivo tiene nombre, así que no pude usarlos." : "El respaldo está vacío.", botones:[{texto:"Entendido", cls:"primary", valor:false}]});
+    return;
+  }
+  const ids = new Set(S.items.map(i => i.id));
+  const nuevos = items.filter(i => !ids.has(i.id));
+  const modo = await dialogo({
+    titulo:"¿Cómo lo importo?",
+    texto:`El archivo trae ${items.length} ${plural(items.length, "alfajor", "alfajores")}${malos ? ` (${malos} sin nombre, que voy a saltear)` : ""}. Tenés ${S.items.length} en el álbum.`,
+    doodleId:"d-mate",
+    botones:[
+      {texto:`Sumar los nuevos (${nuevos.length})`, cls:"primary", valor:"sumar"},
+      {texto:"Reemplazar todo", cls:"danger", valor:"reemplazar"},
+      {texto:"Cancelar", valor:null}
+    ]
+  });
+  if (!modo) return;
+  if (modo === "reemplazar"){
+    const ok = await confirmar("¿Reemplazar todo?", `Se van a borrar tus ${S.items.length} ${plural(S.items.length, "alfajor actual", "alfajores actuales")} y quedan solo los ${items.length} del archivo. Si no exportaste un respaldo, hacelo antes.`, "Sí, reemplazar", "danger", "d-alfajor");
+    if (!ok) return;
+  } else {
+    if (!nuevos.length){ toast("No había alfajores nuevos: ya tenías todos los del archivo."); return; }
+    const ok = await confirmar("¿Sumar al álbum?", `Voy a agregar ${nuevos.length} ${plural(nuevos.length, "alfajor nuevo", "alfajores nuevos")}. Los que ya tenés quedan como están.`, "Sí, sumar", "primary", "d-mate");
+    if (!ok) return;
+  }
+  try {
+    if (modo === "reemplazar"){
+      await DB.clear(); await DB.putMany(items);
+      fotoURLs.forEach((v) => URL.revokeObjectURL(v.url)); fotoURLs.clear();
+      S.items = items;
+    } else {
+      await DB.putMany(nuevos);
+      S.items = S.items.concat(nuevos);
+    }
+    // Gatito y mascota del respaldo
+    if (data.gato && typeof data.gato === "object" && (modo === "reemplazar" || (!S.gato.nombre && S.gato.color === "naranja" && S.gato.accesorio === "ninguno"))){
+      const g = data.gato;
+      S.gato = {
+        nombre: typeof g.nombre === "string" ? g.nombre.slice(0, 30) : "",
+        color: COLORES_GATO.some(c => c.id === g.color) ? g.color : "naranja",
+        accesorio: ACCESORIOS.some(a => a.id === g.accesorio) ? g.accesorio : "ninguno"
+      };
+      await DB.setSet("gato", {...S.gato}); aplicarColorGato();
+    }
+    const lg = limpiarLogros(data.logros);
+    if (modo === "reemplazar") S.logros = lg;
+    else Object.keys(lg).forEach(k => { if (!S.logros[k] || lg[k] < S.logros[k]) S.logros[k] = lg[k]; });
+    await DB.setSet("logros", {...S.logros});
+    const mb = typeof data.mascota === "string" ? dataURLABlob(data.mascota) : null;
+    if (mb && (modo === "reemplazar" || !S.mascotaBlob)){ await DB.setSet("mascota", mb); setMascota(mb); }
+    S.f = {q:"", puntaje:"todos", marca:"", tipo:"", fav:false, orden:"recientes"};
+    render(); refrescarAjustesGato();
+    evaluarLogros({silencioso:true});
+    toast(modo === "reemplazar" ? `Listo: ahora tenés ${S.items.length} ${plural(S.items.length, "alfajor", "alfajores")}` : `Sumé ${nuevos.length} ${plural(nuevos.length, "alfajor", "alfajores")}`);
+  } catch(err){ toast("Algo falló al importar. Recargá la app y probá de nuevo."); }
+}
+
+/* ---------- Acciones (delegación de eventos) ---------- */
+document.addEventListener("click", async (e) => {
+  if (dialogOpen) return;
+  if (e.target.id === "overlay"){ closeSheet(); return; }
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const act = el.dataset.act, id = el.dataset.id;
+  switch (act){
+    case "nav": setView(el.dataset.view); break;
+    case "open-add": openForm(null); break;
+    case "open-ficha": openFicha(id); break;
+    case "edit": openForm(id); break;
+    case "delete": eliminar(id); break;
+    case "close-sheet": closeSheet(); break;
+    case "settings": openAjustes(); break;
+    case "logros": openLogros(); break;
+    case "toggle-fav": S.f.fav = !S.f.fav; renderColeccion(); break;
+    case "clear-q": S.f.q = ""; renderColeccion(); break;
+    case "clear-filters": S.f = {q:"", puntaje:"todos", marca:"", tipo:"", fav:false, orden:S.f.orden}; renderColeccion(); break;
+    case "shortcut-fav": S.f = {q:"", puntaje:"todos", marca:"", tipo:"", fav:true, orden:"recientes"}; renderColeccion(); setView("coleccion"); break;
+    case "shortcut-sinp": S.f = {q:"", puntaje:"sin", marca:"", tipo:"", fav:false, orden:"recientes"}; renderColeccion(); setView("coleccion"); break;
+    case "filter-tipo": S.f = {q:"", puntaje:"todos", marca:"", tipo:el.dataset.tipo, fav:false, orden:"recientes"}; renderColeccion(); setView("coleccion"); break;
+    case "filter-marca": S.f = {q:"", puntaje:"todos", marca:norm(el.dataset.marca), tipo:"", fav:false, orden:"recientes"}; renderColeccion(); setView("coleccion"); break;
+    case "rank-tab": S.rankTab = el.dataset.tab; renderRanking(); break;
+    case "fecha-hoy": $("#fecha").value = hoyISO(); break;
+    case "fecha-borrar": $("#fecha").value = ""; break;
+    case "foto-cambiar": $("#foto").click(); break;
+    case "foto-quitar": F.foto = null; pintarFoto(); break;
+    case "gato-color": S.gato.color = el.dataset.c; await DB.setSet("gato", {...S.gato}); aplicarColorGato(); refrescarAjustesGato(); renderInicio(); break;
+    case "gato-acc": S.gato.accesorio = el.dataset.a; await DB.setSet("gato", {...S.gato}); refrescarAjustesGato(); renderInicio(); break;
+    case "mascota-restaurar": restaurarMascota(); break;
+    case "export-json": exportarJSON(); break;
+    case "export-csv": exportarCSV(); break;
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (dialogOpen){ cerrarDialogo(false); return; }
+  if (!$("#sheet").hidden) closeSheet();
+});
+
+/* ---------- Arranque ---------- */
+async function iniciar(){
+  renderDoodles();
+  const v0 = (location.hash || "").slice(1);
+  try {
+    const [items, gato, masc, lg] = await Promise.all([DB.all(), DB.getSet("gato"), DB.getSet("mascota"), DB.getSet("logros")]);
+    S.logros = limpiarLogros(lg);
+    S.items = (items || []).filter(i => i && i.id && i.nombre);
+    if (gato && typeof gato === "object") S.gato = {...S.gato, ...gato};
+    if (masc instanceof Blob) setMascota(masc);
+  } catch(err){
+    toast("No pude abrir la base de datos del navegador. Revisá que no estés en modo incógnito.");
+  }
+  aplicarColorGato();
+  render();
+  evaluarLogros({silencioso:true});
+  setView(VISTAS.includes(v0) ? v0 : "inicio", {keepScroll:true});
+  if (navigator.storage && navigator.storage.persist){ try { navigator.storage.persist(); } catch(_){} }
+}
+iniciar();
+
+/* ---------- App instalable (solo si hay manifiesto) ---------- */
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && document.querySelector('link[rel="manifest"]')){
+  window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+}
+</script>
+</body>
+</html>
