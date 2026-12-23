@@ -988,6 +988,11 @@ h3.sec + .card,h3.sec + .perchw + .card,h3.sec + .perchw + .card[hidden] + .card
 /* termo de Inicio anclado arriba del recuadro, sin tapar el nombre del gatito */
 .pst1 .pmate{top:-20px!important;bottom:auto!important}
 .pst1{min-height:170px!important}
+
+/* tipo y características */
+.fopt{font-weight:500;color:#8a8079;font-size:12px}
+#fcar button[aria-pressed=true]{background:var(--cafe);border-color:var(--cafe);color:#fff}
+#dfields .wide{grid-column:1/-1}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d1a18">
@@ -1041,7 +1046,7 @@ h3.sec + .card,h3.sec + .perchw + .card,h3.sec + .perchw + .card[hidden] + .card
         <input id="q" type="search" placeholder="Buscar por nombre o marca" autocomplete="off" aria-label="Buscar envoltorios">
       </label>
       <div class="bar">
-        <div class="chips" id="chips" role="group" aria-label="Filtrar por sabor"></div>
+        <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
         <select id="sort" aria-label="Ordenar">
           <option value="new">Nuevos</option>
           <option value="top">Puntaje</option>
@@ -1210,7 +1215,8 @@ h3.sec + .card,h3.sec + .perchw + .card,h3.sec + .perchw + .card[hidden] + .card
     <label class="fl">Nombre<input id="fname" maxlength="60" placeholder="Ej. Havanna mixto" autocomplete="off"></label>
     <label class="fl">Marca<input id="fbrand" maxlength="40" list="brandlist" placeholder="Ej. Havanna" autocomplete="off"></label>
     <datalist id="brandlist"></datalist>
-    <fieldset class="fl"><legend>Sabor</legend><div class="fchips" id="fflav" role="radiogroup" aria-label="Sabor"></div></fieldset>
+    <fieldset class="fl"><legend>Tipo</legend><div class="fchips" id="fflav" role="radiogroup" aria-label="Tipo"></div></fieldset>
+    <fieldset class="fl"><legend>Características <small class="fopt">(opcional, podés marcar varias)</small></legend><div class="fchips" id="fcar" role="group" aria-label="Características"></div></fieldset>
     <div class="frow">
       <label class="fl">Puntaje (de 0 a 10)<input id="fscore" inputmode="decimal" placeholder="Ej. 8,5" autocomplete="off"></label>
       <label class="fl">Precio<input id="fprice" inputmode="numeric" placeholder="Ej. 1500" autocomplete="off"></label>
@@ -1269,26 +1275,32 @@ h3.sec + .card,h3.sec + .perchw + .card,h3.sec + .perchw + .card[hidden] + .card
 
   /* datos de ejemplo */
   const flavors = {
-    chocolate: {label: 'Chocolate', bg: '#e9dccd', ink: '#6b3f22'},
+    negro: {label: 'Negro', bg: '#e9dccd', ink: '#6b3f22'},
     blanco: {label: 'Blanco', bg: '#f1ece0', ink: '#8a6a3a'},
-    fruta: {label: 'Fruta', bg: '#e1e5d2', ink: '#56622c'},
-    triple: {label: 'Triple', bg: '#e2ddd8', ink: '#3d3430'},
-    maicena: {label: 'Maicena', bg: '#f5ead0', ink: '#8a6414'}
+    mixto: {label: 'Mixto', bg: '#e2ddd8', ink: '#3d3430'},
+    maicena: {label: 'Maicena', bg: '#f5ead0', ink: '#8a6414'},
+    glaseado: {label: 'Glaseado', bg: '#e6e9ec', ink: '#4f5a66'},
+    otro: {label: 'Otro', bg: '#e1e5d2', ink: '#56622c'}
   };
+  /* características: se pueden marcar varias */
+  const CARS = {sinazucar: 'Sin azúcar', vegano: 'Vegano', sintacc: 'Sin TACC', otro: 'Otro'};
+  const OLDF = {chocolate: 'negro', fruta: 'otro', triple: 'negro'};
+  const fixRec = x => { if (!flavors[x.f]) x.f = OLDF[x.f] || 'otro'; x.c = Array.isArray(x.c) ? x.c.filter(k => CARS[k]) : []; return x; };
+  const carTxt = x => (x.c || []).map(k => CARS[k]).join(' · ');
   const EJEMPLOS = [
-    {name: 'Havanna mixto', price: 3500, brand: 'Havanna', f: 'chocolate', score: 9.5, date: '2026-12-02', review: 'El dulce de leche justo y el chocolate que se parte lindo. Mi favorito.'},
-    {name: 'Guaymallén de fruta', price: 800, brand: 'Guaymallén', f: 'fruta', score: 7, date: '2026-12-19', review: 'Clásico de kiosco. Barato y rico con un mate.'},
+    {name: 'Havanna mixto', price: 3500, brand: 'Havanna', f: 'mixto', score: 9.5, date: '2026-12-02', review: 'El dulce de leche justo y el chocolate que se parte lindo. Mi favorito.'},
+    {name: 'Guaymallén de fruta', price: 800, brand: 'Guaymallén', f: 'blanco', score: 7, date: '2026-12-19', review: 'Clásico de kiosco. Barato y rico con un mate.'},
     {name: 'Cachafaz de maicena', price: 2500, brand: 'Cachafaz', f: 'maicena', score: 9, date: '2026-12-10', review: 'Se deshace en la boca. Mucho coco rallado.'},
-    {name: 'Jorgito chocolate', price: 1200, brand: 'Jorgito', f: 'chocolate', score: 8, date: '2026-12-15', review: 'Bien relleno. El de toda la vida.'},
-    {name: 'Fantoche triple', price: 1500, brand: 'Fantoche', f: 'triple', score: 7.5, date: '2026-12-08', review: 'Grandote. Ideal para compartir, pero no lo compartí.'},
-    {name: 'Guaymallén blanco', price: 800, brand: 'Guaymallén', f: 'blanco', score: 6.5, date: '2026-12-17', review: 'Muy dulce. Mejor partido al medio.'},
-    {name: 'Capitán del Espacio', brand: 'Capitán del Espacio', f: 'chocolate', score: 8.5, date: '2026-12-05', review: 'Nostalgia pura. El envoltorio es hermoso. Me lo regalaron.'},
-    {name: 'Tatín triple blanco', price: 1000, brand: 'Tatín', f: 'blanco', score: 6, date: '2026-11-28', review: 'Cumple. Le falta un poco de dulce de leche.'},
-    {name: 'Milka mousse', price: 1800, brand: 'Milka', f: 'triple', score: 8, date: '2026-11-30', review: 'Suave y aireado. Distinto a los demás.'}
+    {name: 'Jorgito chocolate', price: 1200, brand: 'Jorgito', f: 'negro', score: 8, date: '2026-12-15', review: 'Bien relleno. El de toda la vida.'},
+    {name: 'Fantoche triple', price: 1500, brand: 'Fantoche', f: 'negro', score: 7.5, date: '2026-12-08', review: 'Grandote. Ideal para compartir, pero no lo compartí.'},
+    {name: 'Guaymallén blanco', price: 800, brand: 'Guaymallén', f: 'glaseado', score: 6.5, date: '2026-12-17', review: 'Muy dulce. Mejor partido al medio.'},
+    {name: 'Capitán del Espacio', brand: 'Capitán del Espacio', f: 'negro', c: ['sintacc'], score: 8.5, date: '2026-12-05', review: 'Nostalgia pura. El envoltorio es hermoso. Me lo regalaron.'},
+    {name: 'Tatín triple blanco', price: 1000, brand: 'Tatín', f: 'glaseado', score: 6, date: '2026-11-28', review: 'Cumple. Le falta un poco de dulce de leche.'},
+    {name: 'Milka mousse', price: 1800, brand: 'Milka', f: 'negro', c: ['sinazucar'], score: 8, date: '2026-11-30', review: 'Suave y aireado. Distinto a los demás.'}
   ];
   const DK = 'alfajorcitos-datos';
   let data = [];
-  try { const sv = JSON.parse(localStorage.getItem(DK)); if (Array.isArray(sv)) data = sv.filter(x => x && x.name); } catch (e) {}
+  try { const sv = JSON.parse(localStorage.getItem(DK)); if (Array.isArray(sv)) data = sv.filter(x => x && x.name).map(fixRec); } catch (e) {}
   const saveData = () => { try { localStorage.setItem(DK, JSON.stringify(data)); } catch (e) { toast('No pude guardar. Revisá el espacio del celu.'); } };
   const newId = () => data.reduce((m, x) => Math.max(m, x.id), -1) + 1;
   const byId = id => data.find(x => x.id === id);
@@ -1620,9 +1632,9 @@ h3.sec + .card,h3.sec + .perchw + .card,h3.sec + .perchw + .card[hidden] + .card
     const fm = Math.max(...fc.map(x => x[1]), 1);
     const ftot = fc.reduce((t, x) => t + x[1], 0) || 1, fcol = ['#1d1a18', '#5a3a26', '#d9a25f', '#6b7a3a', '#998578'];
     $('flav').innerHTML = fc.map(([l, n], i) => `<div class="fp"><span class="ft"><i style="height:${n / fm * 100}%;background:${fcol[i % 5]}"><b>${Math.round(n / ftot * 100)}%</b></i></span><small>${esc(l)}</small></div>`).join('');
-    const nf = new Set(data.map(x => x.f)).size, top = Math.max(0, ...data.filter(hasScore).map(x => x.score));
+    const nf = new Set(data.map(x => x.f).filter(k => k !== 'otro')).size, top = Math.max(0, ...data.filter(hasScore).map(x => x.score));
     const star = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.8 6 6.6.6-5 4.4 1.5 6.5L12 16.6 6.1 20l1.5-6.5-5-4.4 6.6-.6z"/></svg>';
-    const fcount = k => data.filter(x => x.f === k).length;
+    const fcount = k => data.filter(x => x.f === k).length, ccount = k => data.filter(x => (x.c || []).includes(k)).length;
     const days = [...new Set(data.map(x => x.date))].sort();
     let racha = days.length ? 1 : 0, cur = 1;
     for (let k = 1; k < days.length; k++) { const d1 = new Date(days[k - 1] + 'T12:00'), d2 = new Date(days[k] + 'T12:00'); cur = (d2 - d1) / 864e5 === 1 ? cur + 1 : 1; racha = Math.max(racha, cur); }
@@ -1657,12 +1669,15 @@ h3.sec + .card,h3.sec + .perchw + .card,h3.sec + .perchw + .card[hidden] + .card
       ['tag', 'Explorador', '5 marcas distintas', nb, 5],
       ['tag', 'Viajera de marcas', '10 marcas distintas', nb, 10],
       ['tag', 'Enciclopedia', '20 marcas distintas', nb, 20],
-      ['heart', 'Todos los sabores', 'Probaste los 5 sabores', nf, 5],
-      ['heart', 'Fan del chocolate', '5 de chocolate', fcount('chocolate'), 5],
+      ['heart', 'Todos los tipos', 'Probaste los 5 tipos', nf, 5],
+      ['heart', 'Fan del negro', '5 negros', fcount('negro'), 5],
       ['heart', 'Team blanco', '5 blancos', fcount('blanco'), 5],
-      ['heart', 'Frutal', '3 de fruta', fcount('fruta'), 3],
-      ['heart', 'Triple poder', '3 triples', fcount('triple'), 3],
+      ['heart', 'Mitad y mitad', '3 mixtos', fcount('mixto'), 3],
+      ['heart', 'Brillito', '3 glaseados', fcount('glaseado'), 3],
       ['heart', 'Maicena lover', '3 de maicena', fcount('maicena'), 3],
+      ['heart', 'Sin TACC', 'Uno sin TACC', ccount('sintacc') ? 1 : 0, 1],
+      ['heart', 'Vegano', 'Uno vegano', ccount('vegano') ? 1 : 0, 1],
+      ['heart', 'Sin azúcar', 'Uno sin azúcar', ccount('sinazucar') ? 1 : 0, 1],
       ['star', 'Casi perfecto', 'Uno con 9,5 o más', top >= 9.5 ? 1 : 0, 1],
       ['star', 'Diez perfecto', 'Uno con 10', top >= 10 ? 1 : 0, 1],
       ['star', 'Todo me gusta', '10 con 8 o más', sc.filter(x => x.score >= 8).length, 10],
@@ -1724,8 +1739,8 @@ h3.sec + .card,h3.sec + .perchw + .card,h3.sec + .perchw + .card[hidden] + .card
     current = id;
     $('dpic').innerHTML = photo(x);
     $('dname').textContent = x.name;
-    $('dfields').innerHTML = [['Puntuación', hasScore(x) ? num(x.score) + ' / 10' : 'Sin puntaje', 1], ['Precio', hasPrice(x) ? money(x.price) : 'Sin precio'], ['Marca', x.brand], ['Sabor', flavors[x.f].label]]
-      .map(([l, v, big]) => `<div${big ? ' class="big"' : ''}><span>${l}</span><b>${esc(v)}</b></div>`).join('');
+    $('dfields').innerHTML = [['Puntuación', hasScore(x) ? num(x.score) + ' / 10' : 'Sin puntaje', 1], ['Precio', hasPrice(x) ? money(x.price) : 'Sin precio'], ['Marca', x.brand], ['Tipo', flavors[x.f].label]].concat(carTxt(x) ? [['Características', carTxt(x), 0, 1]] : [])
+      .map(([l, v, big, wide]) => `<div${big ? ' class="big"' : wide ? ' class="wide"' : ''}><span>${l}</span><b>${esc(v)}</b></div>`).join('');
     $('dreview').textContent = x.review || '';
     $('ddate').textContent = 'Lo sumaste el ' + fmt(x.date);
     $('dphoto').textContent = fotos[id] ? 'Cambiar foto' : 'Subir foto';
@@ -1913,10 +1928,13 @@ h3.sec + .card,h3.sec + .perchw + .card,h3.sec + .perchw + .card[hidden] + .card
   })();
 
   /* formulario para sumar y editar */
-  let editId = null, fFlav = 'chocolate', fPhoto;
+  let editId = null, fFlav = 'negro', fPhoto, fCar = [];
   $('fflav').innerHTML = Object.entries(flavors).map(([k, f]) => `<button type="button" role="radio" data-fl="${k}" aria-checked="false">${esc(f.label)}</button>`).join('');
   const setFlav = k => { fFlav = k; $('fflav').querySelectorAll('[data-fl]').forEach(b => b.setAttribute('aria-checked', b.dataset.fl === k)); };
   $('fflav').addEventListener('click', e => { const b = e.target.closest('[data-fl]'); if (b) setFlav(b.dataset.fl); });
+  $('fcar').innerHTML = Object.entries(CARS).map(([k, l]) => `<button type="button" data-car="${k}" aria-pressed="false">${esc(l)}</button>`).join('');
+  const setCar = ks => { fCar = ks.slice(); $('fcar').querySelectorAll('[data-car]').forEach(b => b.setAttribute('aria-pressed', fCar.includes(b.dataset.car))); };
+  $('fcar').addEventListener('click', e => { const b = e.target.closest('[data-car]'); if (!b) return; const k = b.dataset.car; setCar(fCar.includes(k) ? fCar.filter(y => y !== k) : fCar.concat(k)); });
   var showFPhoto = () => {
     const src = fPhoto === undefined ? (editId !== null ? fotos[editId] : null) : fPhoto;
     $('fpic').classList.toggle('has', !!src);
@@ -1932,7 +1950,7 @@ h3.sec + .card,h3.sec + .perchw + .card,h3.sec + .perchw + .card[hidden] + .card
     $('fsave').textContent = x ? 'Guardar cambios' : 'Sumar al álbum';
     $('fname').value = x?.name || '';
     $('fbrand').value = x?.brand || '';
-    setFlav(x?.f || 'chocolate');
+    setFlav(x?.f || 'negro'); setCar(x?.c || []);
     $('fscore').value = x && typeof x.score === 'number' ? num(x.score) : '';
     $('fprice').value = x && hasPrice(x) ? x.price : '';
     $('fdate').value = x?.date || todayIso();
@@ -1960,7 +1978,7 @@ h3.sec + .card,h3.sec + .perchw + .card,h3.sec + .perchw + .card[hidden] + .card
     const price = pt ? Number(pt) : null;
     const date = /^\d{4}-\d{2}-\d{2}$/.test($('fdate').value) ? $('fdate').value : todayIso();
     const brand = $('fbrand').value.trim().replace(/\s+/g, ' ') || name.split(' ')[0];
-    const rec = {name, brand, f: fFlav, score, date, review: $('frev').value.trim()};
+    const rec = {name, brand, f: fFlav, c: Object.keys(CARS).filter(k => fCar.includes(k)), score, date, review: $('frev').value.trim()};
     if (price) rec.price = price;
     let id = editId;
     if (id !== null) { const i = data.findIndex(y => y.id === id); if (i < 0) return; const {ej} = data[i]; data[i] = {...rec, id, ...(ej ? {ej} : {})}; }
@@ -1976,7 +1994,7 @@ h3.sec + .card,h3.sec + .perchw + .card,h3.sec + .perchw + .card[hidden] + .card
   /* ejemplos */
   const loadEjemplos = () => {
     let id = newId();
-    EJEMPLOS.forEach(x => data.push({...x, id: id++, ej: true}));
+    EJEMPLOS.forEach(x => data.push(fixRec({...x, id: id++, ej: true})));
     saveData(); renderAll(); toast('Cargué 9 alfajores de ejemplo');
   };
   const delEjemplos = () => {
@@ -2014,12 +2032,13 @@ h3.sec + .card,h3.sec + .perchw + .card,h3.sec + .perchw + .card[hidden] + .card
   $('bcsv').addEventListener('click', () => {
     if (!data.length) { toast('Todavía no sumaste alfajores'); return; }
     const q = v => { const t = String(v ?? ''); return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
-    const rows = [['Nombre', 'Marca', 'Sabor', 'Puntaje', 'Precio', 'Fecha', 'Opinión']]
-      .concat(data.slice().sort((a, b) => a.date.localeCompare(b.date)).map(x => [x.name, x.brand, flavors[x.f]?.label || '', typeof x.score === 'number' ? num(x.score) : '', hasPrice(x) ? x.price : '', x.date.split('-').reverse().join('/'), x.review || '']));
+    const rows = [['Nombre', 'Marca', 'Tipo', 'Características', 'Puntaje', 'Precio', 'Fecha', 'Opinión']]
+      .concat(data.slice().sort((a, b) => a.date.localeCompare(b.date)).map(x => [x.name, x.brand, flavors[x.f]?.label || '', carTxt(x), typeof x.score === 'number' ? num(x.score) : '', hasPrice(x) ? x.price : '', x.date.split('-').reverse().join('/'), x.review || '']));
     download(`alfajorcitos-${stamp()}.csv`, new Blob(['\ufeff' + rows.map(r => r.map(q).join(';')).join('\r\n')], {type: 'text/csv'})).then(ok => ok && toast('Bajé la planilla'));
   });
   $('bimp').addEventListener('click', () => { $('fjson').value = ''; $('fjson').click(); });
-  const flavOf = v => { const t = String(v || '').toLowerCase(); return /choc|negro|cacao/.test(t) ? 'chocolate' : /blanc/.test(t) ? 'blanco' : /frut|membr|frutil|naranj|lim/.test(t) ? 'fruta' : /trip/.test(t) ? 'triple' : /maic/.test(t) ? 'maicena' : flavors[t] ? t : 'chocolate'; };
+  const flavOf = v => { const t = String(v || '').toLowerCase(); return flavors[t] ? t : OLDF[t] ? OLDF[t] : /mixt/.test(t) ? 'mixto' : /glase/.test(t) ? 'glaseado' : /maic/.test(t) ? 'maicena' : /blanc/.test(t) ? 'blanco' : /choc|negr|cacao|trip/.test(t) ? 'negro' : 'otro'; };
+  const carsOf = v => { if (Array.isArray(v)) return v.map(String).map(t => CARS[t] ? t : carsOf(t)[0]).filter(Boolean); const t = String(v || '').toLowerCase(); const r = []; if (/az[uú]car/.test(t)) r.push('sinazucar'); if (/vegan/.test(t)) r.push('vegano'); if (/tacc|gluten|cel[ií]ac/.test(t)) r.push('sintacc'); return r; };
   const dateOf = v => { const t = String(v || ''); let m = t.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return `${m[1]}-${m[2]}-${m[3]}`; m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; const d = new Date(t); return isNaN(d) ? todayIso() : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const numOf = v => { if (v === null || v === undefined || v === '') return null; const n = Number(String(v).replace(/[^\d,.-]/g, '').replace(',', '.')); return isFinite(n) ? n : null; };
   $('fjson').addEventListener('change', async () => {
@@ -2036,7 +2055,7 @@ h3.sec + .card,h3.sec + .perchw + .card,h3.sec + .perchw + .card[hidden] + .card
       const id = ours && Number.isInteger(o.id) ? o.id : i;
       const ph = o.foto || o.photo || o.imagen || o.image || (ours && obj.fotos ? obj.fotos[o.id] : null);
       if (typeof ph === 'string' && ph.startsWith('data:image')) fot[id] = ph;
-      const r = {id, name, brand: String(o.brand || o.marca || name.split(' ')[0]).trim(), f: flavOf(o.f || o.sabor || o.flavor || o.tipo),
+      const r = {id, name, brand: String(o.brand || o.marca || name.split(' ')[0]).trim(), f: flavOf(o.f || o.tipo || o.sabor || o.flavor), c: [...new Set(carsOf(o.c || o.caracteristicas || o.características))],
         score: sc !== null && sc >= 0 && sc <= 10 ? Math.round(sc * 10) / 10 : null, date: dateOf(o.date || o.fecha), review: String(o.review || o.opinion || o.opinión || o.reseña || o.comentario || o.notas || '').trim()};
       if (pr && pr > 0) r.price = Math.round(pr);
       if (o.ej) r.ej = true;

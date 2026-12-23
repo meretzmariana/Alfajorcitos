@@ -1,5 +1,5 @@
 /* Alfajorcitos: guarda la app para que abra sin internet */
-const CACHE = 'alfajorcitos-nuevo-v2';
+const CACHE = 'alfajorcitos-nuevo-v3';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-180.png', 'icono-1024.png', 'icono-m-192.png', 'icono-m-512.png',
   'fondo-cuadros.jpg', 'fondo-polillas.jpg', 'logo6.webp', 'logo7.webp', 'mate-solo.webp', 'mate-termo-sinpiso.webp',
   'mochis/duerme.webp', 'mochis/pancito.webp', 'mochis/pato-acostado.webp', 'mochis/pato-saluda.webp', 'gatitos2/mochi-pato.webp'];
