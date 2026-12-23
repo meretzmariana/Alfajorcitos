@@ -1,64 +1,17 @@
-/* Alfajorcitos · service worker: la app funciona sin conexión */
-const CACHE = "alfajorcitos-v3";
-const APP = [
-  "./",
-  "./index.html",
-  "./manifest.webmanifest",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./img/mascota.png",
-  "./fonts/fonts.css",
-  "./fonts/TitanOne-latin.woff2",
-  "./fonts/TitanOne-latin-ext.woff2",
-  "./fonts/Nunito-latin.woff2",
-  "./fonts/Nunito-latin-ext.woff2"
-];
-
-self.addEventListener("install", (e) => {
-  e.waitUntil(
-    caches.open(CACHE)
-      .then((c) => Promise.all(APP.map((u) => c.add(u).catch(() => null))))
-      .then(() => self.skipWaiting())
-  );
-});
-
-self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener("fetch", (e) => {
-  const req = e.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-
-  // Páginas: primero la red (para recibir mejoras), si no hay conexión, la copia guardada.
-  if (req.mode === "navigate") {
-    e.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) { const copia = res.clone(); caches.open(CACHE).then((c) => c.put("./index.html", copia)); }
-          return res;
-        })
-        .catch(() => caches.match("./index.html", { ignoreSearch: true }).then((r) => r || caches.match("./")))
-    );
+/* Alfajorcitos: guarda la app para que abra sin internet */
+const CACHE = 'alfajorcitos-nuevo-v1';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-180.png',
+  'fondo-cuadros.jpg', 'fondo-polillas.jpg', 'logo6.webp', 'logo7.webp', 'mate-solo.webp', 'mate-termo-sinpiso.webp',
+  'mochis/duerme.webp', 'mochis/pancito.webp', 'mochis/pato-acostado.webp', 'mochis/pato-saluda.webp', 'gatitos2/mochi-pato.webp'];
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('fetch', e => {
+  const r = e.request; if (r.method !== 'GET') return;
+  const u = new URL(r.url);
+  const page = r.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('index.html');
+  if (page) { // primero internet, así ves los cambios; sin internet, la copia guardada
+    e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); return res; }).catch(() => caches.match(r).then(m => m || caches.match('index.html'))));
     return;
   }
-
-  // Resto (íconos, fuentes, imágenes de ./img/): primero la copia guardada y se actualiza por detrás.
-  e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((guardada) => {
-      const red = fetch(req)
-        .then((res) => {
-          if (res && res.ok) { const copia = res.clone(); caches.open(CACHE).then((c) => c.put(req, copia)); }
-          return res;
-        })
-        .catch(() => guardada || Response.error());
-      return guardada || red;
-    })
-  );
+  e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { if (res.ok && (u.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); } return res; })));
 });
