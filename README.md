@@ -22,7 +22,7 @@ Todo queda guardado en el teléfono, en el navegador. En **Datos → Respaldo** 
 | `index.html` | La app completa. |
 | `manifest.webmanifest` | El nombre, los colores y el ícono de la app en el celular. |
 | `sw.js` | Guarda la app en el teléfono para que abra sin internet. |
-| `icono-180.png`, `icono-192.png`, `icono-512.png` | Íconos de la app (Mochi con gorro de pato). |
+| `icono-180.png`, `icono-192.png`, `icono-512.png`, `icono-1024.png`, `icono-m-192.png`, `icono-m-512.png` | Íconos de la app (Mochi con gorro de pato abrazando un alfajor). |
 | `fondo-cuadros.jpg`, `fondo-polillas.jpg` | Fondos. |
 | `logo6.webp`, `logo7.webp`, `mate-solo.webp`, `mate-termo-sinpiso.webp` | Logo, mate y termo. |
 | `mochis/`, `gatitos2/` | Los dibujos de Mochi y los diseños de gatito. |
